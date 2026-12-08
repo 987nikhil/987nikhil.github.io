@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -65,6 +65,30 @@
     </div>
     <img class="portrait" src="assets/portrait.jpg" alt="Portrait of Nikhil Kumar" width="272" height="272">
   </div>
+
+  <section id="motion" aria-labelledby="motion-h">
+    <div class="split-head"><h2 id="motion-h">Research in motion</h2><a class="more-link" href="research/">The research in detail →</a></div>
+    <ul class="reels">
+      <li><a href="research/#solvation">
+        <span class="reel"><video muted loop playsinline preload="metadata" poster="assets/movies/home_loop_solvent.jpg" aria-hidden="true"><source src="assets/movies/home_loop_solvent.mp4" type="video/mp4"></video></span>
+        <span class="k">Molecules in solution</span>
+        <span class="t">Aniline among 50 water molecules</span>
+        <span class="d">A snapshot of the periodic box used for frozen-density embedding. Hydrogen bonds to the amino group are dashed.</span>
+      </a></li>
+      <li><a href="research/#gold">
+        <span class="reel"><video muted loop playsinline preload="metadata" poster="assets/movies/home_loop_fourzone.jpg" aria-hidden="true"><source src="assets/movies/home_loop_fourzone.mp4" type="video/mp4"></video></span>
+        <span class="k">Molecules on gold</span>
+        <span class="t">Four zones on Au<sub>923</sub></span>
+        <span class="d">Pyridine and the 23 gold atoms at the contact are quantum-mechanical; the other 900 are a frozen density that still responds.</span>
+      </a></li>
+      <li><a href="research/#gold">
+        <span class="reel"><video muted loop playsinline preload="metadata" poster="assets/movies/home_loop_field.jpg" aria-hidden="true"><source src="assets/movies/home_loop_field.mp4" type="video/mp4"></video></span>
+        <span class="k">Gold in a field</span>
+        <span class="t">Charge moves through all of Au<sub>55</sub></span>
+        <span class="d">Full DFT: each gold atom coloured by its induced charge as a field along the N–Au axis swings up and down.</span>
+      </a></li>
+    </ul>
+  </section>
 
   <section id="about">
     <div class="sec-grid">
@@ -157,6 +181,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>

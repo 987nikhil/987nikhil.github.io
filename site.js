@@ -227,7 +227,7 @@
 
   /* ---- research movies: play only while on screen; pause button (always shown with reduced motion) ---- */
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll(".film video").forEach(function (v) {
+  document.querySelectorAll(".film video, .reel video").forEach(function (v) {
     var btn = v.parentNode.querySelector(".film-toggle");
     var held = false;                              // paused by the user
     if (reduceMotion && btn) btn.classList.add("shown");
