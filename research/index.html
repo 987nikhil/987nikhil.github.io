@@ -6,12 +6,12 @@
   <title>Research · Nikhil Kumar</title>
   <meta name="description" content="Solvent embedding for TDDFT absorption spectra and four-zone density embedding of molecules on gold nanoparticles.">
   <meta property="og:title" content="Research · Nikhil Kumar">
-  <meta property="og:image" content="https://987nikhil.github.io/assets/portrait.png">
+  <meta property="og:image" content="https://987nikhil.github.io/assets/portrait.jpg">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=3">
+  <link rel="stylesheet" href="../style.css?v=4">
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -52,12 +52,23 @@
   </div>
 
   <section id="solvation">
+    <span class="tag">Molecules in solution · TDDFT</span>
+    <h2>When does the local solvent control the spectrum?</h2>
+    <figure class="film">
+      <div class="film-frame">
+        <video muted loop playsinline preload="metadata" poster="../assets/movies/solvent_models_aniline.jpg" aria-label="Animation: aniline in water described by a COSMO continuum cavity on the left and by a periodic box of 50 explicit water molecules on the right">
+          <source src="../assets/movies/solvent_models_aniline.mp4" type="video/mp4">
+        </video>
+        <button class="film-toggle" type="button" aria-label="Pause animation"><svg class="i pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="i play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+      </div>
+      <figcaption>Aniline in water, two ways. Left: the COSMO cavity, each dot one surface segment coloured by its screening charge (CAM-B3LYP/def2-TZVP, ε = 80.1). Right: one snapshot of the periodic box with 50 explicit water molecules used for frozen-density embedding; hydrogen bonds to the amino group are dashed. The light kick at the end is an illustration, not computed data.</figcaption>
+    </figure>
     <div class="theme-sec">
       <div>
-        <span class="tag">Molecules in solution · TDDFT</span>
-        <h2>When does the local solvent control the spectrum?</h2>
         <p>Most calculations of absorption spectra in solution describe the solvent as a dielectric continuum. That is cheap and often good enough, but it cannot see a hydrogen bond, a specific orientation of solvent molecules around the chromophore, or the uneven composition of a solvent mixture near the solute.</p>
         <p>I compare two levels of description on the same systems: linear-response TDDFT with the COSMO continuum model, and real-time TDDFT with atomistic periodic frozen-density embedding, where the solvent is a periodic box of real molecules represented by their densities. The benchmark covers absorption spectra and solvatochromic shifts of 13 chromophore–solvent combinations, including binary solvent mixtures.</p>
+      </div>
+      <div>
         <ol class="questions">
           <li>For which chromophores and solvents is a continuum model enough, and when do explicit solvent molecules change the answer?</li>
           <li>How large is the effect of specific interactions such as hydrogen bonds on the solvatochromic shift?</li>
@@ -65,49 +76,27 @@
         </ol>
         <p class="status">Status: manuscript for the Journal of Chemical Theory and Computation in preparation, with Pulkit Joshi, Manas Sharma and Marek Sierka. Presented as a poster at <a href="../talks/">DFT 2026</a>.</p>
       </div>
-      <figure class="illus">
-        <svg viewBox="0 0 360 190" role="img" aria-label="A chromophore in a dielectric continuum compared with the same chromophore in a periodic box of explicit solvent molecules">
-          <text class="ttl" x="10" y="22">continuum (COSMO)</text>
-          <text class="ttl" x="200" y="22">explicit, periodic</text>
-          <rect class="bg" x="10" y="35" width="160" height="140" rx="3"/>
-          <ellipse class="cav" cx="85" cy="104" rx="38" ry="31"/>
-          <path class="mol" d="M85 88 98.9 96v16L85 120l-13.9-8V96zM98.9 96l11-6.5M71.1 112l-11 6.5"/>
-          <text x="20" y="166">ε, n</text>
-          <rect class="cell" x="200" y="35" width="150" height="140"/>
-          <path class="mol" d="M275 88 288.9 96v16L275 120l-13.9-8V96zM288.9 96l11-6.5M261.1 112l-11 6.5"/>
-          <g class="sol">
-            <g transform="translate(214 52) rotate(10)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(242 50) rotate(-30)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(272 57) rotate(60)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(304 50)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(334 60) rotate(40)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(214 88) rotate(90)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(240 104) rotate(-70)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(250 74)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(305 76) rotate(80)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(338 96) rotate(-60)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(312 116) rotate(30)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(222 126) rotate(20)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(336 130) rotate(70)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(214 158) rotate(-20)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(246 154) rotate(45)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(276 140)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(306 154) rotate(-45)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-            <g transform="translate(336 162) rotate(15)"><circle r="4"/><circle cx="5" cy="3.2" r="2.2"/><circle cx="-5" cy="3.2" r="2.2"/></g>
-          </g>
-        </svg>
-        <figcaption>The same chromophore seen by the two models. In the continuum, the solvent is a polarizable medium outside a cavity; in periodic embedding, every solvent molecule nearby is present through its density.</figcaption>
-      </figure>
     </div>
   </section>
 
   <section id="gold">
+    <span class="tag">Molecules on gold · density embedding</span>
+    <h2>Four-zone density embedding of molecule–gold contacts</h2>
+    <figure class="film">
+      <div class="film-frame">
+        <video muted loop playsinline preload="metadata" poster="../assets/movies/four_zones_au923.jpg" aria-label="Animation: pyridine on an Au923 nanoparticle; the four embedding zones light up in turn, then the camera moves in to the contact">
+          <source src="../assets/movies/four_zones_au923.mp4" type="video/mp4">
+        </video>
+        <button class="film-toggle" type="button" aria-label="Pause animation"><svg class="i pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="i play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+      </div>
+      <figcaption>Pyridine on Au<sub>923</sub> split into four zones: the molecule; 7 gold atoms at the contact with 19 electrons each; a buffer of 16 gold atoms with one electron each; and 900 gold atoms as a frozen density with a PCDEM-KXC response. Only the gold at the contact is treated quantum-mechanically.</figcaption>
+    </figure>
     <div class="theme-sec">
       <div>
-        <span class="tag">Molecules on gold · density embedding</span>
-        <h2>Four-zone density embedding of molecule–gold contacts</h2>
         <p>Surface-enhanced Raman spectroscopy and plasmonic picocavities probe molecules sitting on gold nanoparticles of hundreds or thousands of atoms. The molecule and the few gold atoms it binds to decide the vibrational shifts and the chemical part of the enhancement; the rest of the particle mainly screens and polarizes. A calculation should spend its effort accordingly.</p>
         <p>I extended the QM/PCDEM embedding model in the RIPER module of TURBOMOLE (Fortran) for this. A Pauli and exchange–correlation term now drives the response of the gold, and the particle is split into four zones: the molecule with all its electrons; the gold atoms at the contact with 19 valence electrons each; a shell of further gold atoms with one electron each; and the rest of the particle as frozen density with a polarizable response. The model is benchmarked against full DFT for vibrational shifts and static Raman responses of diatomic molecules, pyridine and bipyridine on Au<sub>55</sub> and Au<sub>147</sub>.</p>
+      </div>
+      <div>
         <ol class="questions">
           <li>How small can the quantum region be before vibrational shifts at the contact go wrong?</li>
           <li>What does the response of the rest of the particle add to the static Raman response?</li>
@@ -115,11 +104,16 @@
         </ol>
         <p class="status">Status: manuscript in preparation. Starting geometries for this scheme can be built with the <a href="../tools/cluster.html">gold cluster builder</a>, which writes the zone-ordered input directly. Part of <a href="https://www.noa.uni-jena.de/">CRC 1375 NOA</a>, project A4.</p>
       </div>
-      <figure class="illus">
-        <svg id="fz-svg" viewBox="0 0 340 330" role="img" aria-label="Cross-section of a gold nanoparticle with a pyridine molecule on a vertex atom, coloured by the four embedding zones"></svg>
-        <figcaption>Cross-section of a particle with pyridine on a vertex atom. Zones 1–3 are treated quantum-mechanically; zone 4, the bulk of the particle, is a frozen density that still responds to the molecule.</figcaption>
-      </figure>
     </div>
+    <figure class="film">
+      <div class="film-frame">
+        <video muted loop playsinline preload="metadata" poster="../assets/movies/field_response_au55.jpg" aria-label="Animation: an oscillating electric field along the nitrogen–gold axis of pyridine on Au55, with each gold atom coloured by its induced charge">
+          <source src="../assets/movies/field_response_au55.mp4" type="video/mp4">
+        </video>
+        <button class="film-toggle" type="button" aria-label="Pause animation"><svg class="i pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="i play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+      </div>
+      <figcaption>Why the outer gold cannot simply be dropped: in a full DFT calculation of pyridine on Au<sub>55</sub> (PBE), a field along the N–Au axis moves charge through the whole particle, not only at the contact. Each gold atom is coloured by its induced Löwdin charge in linear response.</figcaption>
+    </figure>
   </section>
 
   <section id="earlier">
@@ -153,42 +147,6 @@
   </div>
 </footer>
 
-<script src="../site.js?v=3"></script>
-<script>
-/* Four-zone cross-section: a hexagonal slice of a particle, coloured by distance from the contact atom. */
-(function () {
-  var svg = document.getElementById("fz-svg"), NS = "http://www.w3.org/2000/svg";
-  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
-  var a = 15.5, R = 112, cx = 128, cy = 196, h = a * Math.sqrt(3) / 2, atoms = [];
-  for (var j = -9; j <= 9; j++) for (var i = -9; i <= 9; i++) {
-    var x = cx + (i + (j & 1) * 0.5) * a, y = cy + j * h;
-    if (Math.hypot(x - cx, (y - cy) * 1.04) <= R) atoms.push({ x: x, y: y });
-  }
-  var site = atoms.reduce(function (b, p) { return p.y < b.y - 0.1 || (Math.abs(p.y - b.y) < 0.1 && Math.abs(p.x - cx) < Math.abs(b.x - cx)) ? p : b; });
-  var COL = ["#d99a1e", "#efe1b4", "#9a6a3a"];
-  atoms.forEach(function (p) {
-    var d = Math.hypot(p.x - site.x, p.y - site.y) / a;
-    p.z = d < 1.05 ? 0 : d < 2.75 ? 1 : 2;
-  });
-  atoms.sort(function (p, q) { return q.z - p.z; });
-  atoms.forEach(function (p) { el("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: (a / 2 - 0.4).toFixed(1), fill: COL[p.z], "class": "atom" }); });
-  // pyridine, N down onto the site atom
-  var ny = site.y - 26, rc = 12.5, ry = ny - rc, pts = [];
-  for (var k = 0; k < 6; k++) { var t = Math.PI / 2 + k * Math.PI / 3; pts.push([site.x + rc * Math.cos(t), ry + rc * Math.sin(t)]); }
-  el("path", { d: "M" + site.x + " " + (site.y - a / 2) + "V" + (ny + 1), "class": "lead", "stroke-dasharray": "2 2" });
-  el("path", { d: "M" + pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L") + "Z", "class": "mol" });
-  el("text", { x: (pts[0][0] + 5).toFixed(1), y: (pts[0][1] + 4).toFixed(1), "class": "nb" }).textContent = "N";
-  // labels
-  function label(y, x0, y0, txt, sub) {
-    el("path", { d: "M" + x0 + " " + y0 + "L" + 252 + " " + y + "H" + 260, "class": "lead" });
-    el("text", { x: 265, y: y - 2, "class": "ttl" }).textContent = txt;
-    el("text", { x: 265, y: y + 11 }).textContent = sub;
-  }
-  label(44, (site.x + rc + 2).toFixed(1), ry.toFixed(1), "zone 1", "molecule");
-  label(96, (site.x + a * 0.9).toFixed(1), (site.y + 4).toFixed(1), "zone 2", "Au · 19 e⁻");
-  label(148, (site.x + a * 2.1).toFixed(1), (site.y + h * 2).toFixed(1), "zone 3", "Au · 1 e⁻");
-  label(246, (cx + R * 0.8).toFixed(1), (cy + 30).toFixed(1), "zone 4", "frozen");
-})();
-</script>
+<script src="../site.js?v=4"></script>
 </body>
 </html>

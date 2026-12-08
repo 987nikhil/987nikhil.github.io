@@ -225,5 +225,28 @@
     else if (e.key === "/" && !typing) { e.preventDefault(); openSearch(); }
   });
 
+  /* ---- research movies: play only while on screen; pause button (always shown with reduced motion) ---- */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".film video").forEach(function (v) {
+    var btn = v.parentNode.querySelector(".film-toggle");
+    var held = false;                              // paused by the user
+    if (reduceMotion && btn) btn.classList.add("shown");
+    function sync() {
+      if (!btn) return;
+      btn.dataset.state = v.paused ? "paused" : "playing";
+      btn.setAttribute("aria-label", v.paused ? "Play animation" : "Pause animation");
+    }
+    function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    v.addEventListener("play", sync); v.addEventListener("pause", sync); sync();
+    if (btn) btn.addEventListener("click", function () {
+      if (v.paused) { held = false; play(); } else { held = true; v.pause(); }
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { if (!held) play(); } else if (!v.paused) v.pause(); });
+      }, { threshold: 0.3 }).observe(v);
+    } else if (!held) play();
+  });
+
   if (location.hash === "#print") setTimeout(function () { window.print(); }, 400);
 })();
