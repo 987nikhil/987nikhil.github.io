@@ -1,0 +1,6 @@
+# local working files, not part of the site
+.claude/
+*.zip
+_*.json
+Thumbs.db
+desktop.ini

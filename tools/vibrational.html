@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibrational Spectrum Workbench · Nikhil Kumar</title>
+  <meta name="description" content="Broaden, overlay and compare IR and Raman spectra from TURBOMOLE vibspectrum files or plain frequency/intensity tables, and tabulate frequency shifts. Runs entirely in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="tool.css">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../index.html">Nikhil Kumar</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="index.html">Tools</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="theme-btn" type="button" id="theme-btn" aria-label="Toggle colour theme">Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tool-head">
+    <p class="crumbs"><a href="index.html">Tools</a> / Vibrational spectra</p>
+    <h1>Vibrational spectrum workbench</h1>
+    <p class="lede muted">Overlay IR or Raman spectra, broaden them consistently, and read off how the bands shift between a free molecule, an adsorbed one and experiment.</p>
+    <p class="privacy">Reads TURBOMOLE <code style="font-family:var(--mono)">vibspectrum</code> files and plain frequency/intensity columns. Your files are processed in this browser tab and never uploaded.</p>
+  </div>
+
+  <div class="workbench">
+    <aside class="panel" aria-label="Controls">
+      <fieldset>
+        <legend>Add spectra</legend>
+        <label class="drop" id="drop" tabindex="0">
+          <input type="file" id="file" multiple hidden>
+          <strong>Drop files here</strong> or click to choose<br>
+          <span style="font-size:0.8rem;color:var(--ink-faint)">vibspectrum, .csv, .dat, .txt</span>
+        </label>
+        <div class="field">
+          <span>…or paste data (wavenumber, intensity)</span>
+          <textarea id="paste" spellcheck="false" placeholder="1007.3  12.1&#10;1034.8  31.4&#10;1585.2   8.0"></textarea>
+        </div>
+        <div class="row">
+          <input type="text" id="paste-name" placeholder="Name, e.g. pyridine on Au55" aria-label="Name for pasted spectrum">
+        </div>
+        <div class="row">
+          <button class="btn primary" type="button" id="paste-add">Add pasted data</button>
+          <button class="btn" type="button" id="demo">Load demo</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Broadening</legend>
+        <div class="row">
+          <label><input type="radio" name="shape" value="lorentz" checked> Lorentzian</label>
+          <label><input type="radio" name="shape" value="gauss"> Gaussian</label>
+        </div>
+        <div class="row">
+          <label class="field"><span>FWHM (cm⁻¹)</span><input type="number" id="fwhm" value="10" min="0.5" step="0.5"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Range</legend>
+        <div class="row">
+          <label class="field"><span>From (cm⁻¹)</span><input type="number" id="xmin" value="400" step="10"></label>
+          <label class="field"><span>To (cm⁻¹)</span><input type="number" id="xmax" value="3600" step="10"></label>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" id="fit">Fit to data</button>
+          <label><input type="checkbox" id="reverse"> High → low</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Display</legend>
+        <label class="row"><input type="checkbox" id="envelope" checked> Broadened envelope</label>
+        <label class="row"><input type="checkbox" id="sticks" checked> Sticks</label>
+        <label class="row"><input type="checkbox" id="normalize" checked> Normalize each spectrum</label>
+        <label class="row"><input type="checkbox" id="stack"> Stack vertically</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Raman activity → intensity</legend>
+        <div class="row">
+          <label class="field"><span>Laser (nm)</span><input type="number" id="laser" value="532" min="100" step="1"></label>
+          <label class="field"><span>Temperature (K)</span><input type="number" id="temp" value="298.15" min="1" step="1"></label>
+        </div>
+        <p class="note" style="margin:0">Applied only to spectra whose type is set to “Raman activity”.</p>
+      </fieldset>
+    </aside>
+
+    <div class="stage">
+      <div class="plot-wrap" id="plot-wrap">
+        <svg id="plot" role="img" aria-label="Vibrational spectra plot"></svg>
+        <div class="empty" id="empty">Add a spectrum, or load the demo, to begin.</div>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="plot-actions">
+        <button class="btn" type="button" id="dl-svg">Download SVG</button>
+        <button class="btn" type="button" id="dl-csv">Download broadened CSV</button>
+      </div>
+
+      <div>
+        <p class="h-sub">Spectra</p>
+        <ul class="datasets" id="datasets"></ul>
+      </div>
+
+      <div>
+        <p class="h-sub">Frequency shifts</p>
+        <div class="shift-controls">
+          <label class="field"><span>Reference</span><select id="ref"></select></label>
+          <label class="field"><span>Match window (cm⁻¹)</span><input type="number" id="window" value="30" min="1" step="1"></label>
+          <label class="field"><span>Min. intensity (% of max)</span><input type="number" id="minrel" value="5" min="0" max="100" step="1"></label>
+          <button class="btn" type="button" id="dl-shifts">Download table CSV</button>
+        </div>
+        <div class="table-scroll"><table class="shifts" id="shifts"></table></div>
+        <p class="note">Bands are matched to the nearest band within the window, among bands above the intensity cut-off. This is a frequency heuristic, not a normal-mode overlap analysis, so check assignments for crowded regions and for modes that mix with the substrate.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="method" id="method">
+    <h2>What the tool does</h2>
+    <ul>
+      <li><strong>Input.</strong> TURBOMOLE <code>$vibrational spectrum</code> blocks (mode, symmetry, wavenumber, IR intensity) are read directly. Any other text with two numeric columns is read as wavenumber and intensity; a leading column of consecutive mode numbers is skipped. Modes below 0.5 cm⁻¹ (translations and rotations) are dropped, and imaginary modes are reported but not plotted.</li>
+      <li><strong>Line shapes</strong> are height-normalized, so a single isolated band keeps its stick height: Lorentzian <code>1/(1+(2Δ/Γ)²)</code>, Gaussian <code>exp(−4 ln2 Δ²/Γ²)</code>, with Γ the FWHM.</li>
+      <li><strong>Frequency scaling.</strong> Each spectrum has its own scale factor, applied to the wavenumbers before broadening.</li>
+      <li><strong>Raman intensities</strong> are obtained from activities <em>S</em> with the usual excitation-frequency and Bose–Einstein factors (arbitrary units):<br>
+        <span class="formula">I ∝ (ν₀ − ν)⁴ S / [ ν (1 − e<sup>−hcν/kT</sup>) ]</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">© 2026 Nikhil Kumar · <a href="index.html">More tools</a></div>
+</footer>
+
+<script src="../theme.js"></script>
+<script src="vibrational.js"></script>
+</body>
+</html>

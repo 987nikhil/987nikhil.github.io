@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gold Cluster Builder · Nikhil Kumar</title>
+  <meta name="description" content="Build EMT-relaxed Au, Ag, Cu, Pt and Pd clusters and nanoparticles (icosahedra, decahedra, nanorods, cubes, octahedra, prisms), add adatoms or a dimer junction, place an adsorbate, partition the system for PCDEM-KXC four-zone embedding, and export TURBOMOLE coord or xyz. Runs in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="tool.css?v=5">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../index.html">Nikhil Kumar</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="index.html">Tools</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="theme-btn" type="button" id="theme-btn" aria-label="Toggle colour theme">Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tool-head">
+    <p class="crumbs"><a href="index.html">Tools</a> / Cluster builder</p>
+    <h1>Gold cluster builder</h1>
+    <p class="lede muted">Build a gold cluster or one of the nanoparticle shapes made in experiments, pre-relax it with EMT, put a molecule on a site or between two particles, and export a partitioned starting geometry for full DFT or four-zone PCDEM-KXC embedding.</p>
+    <p class="privacy">Everything is computed in this browser tab; nothing is uploaded.</p>
+  </div>
+
+  <div class="workbench">
+    <aside class="panel" aria-label="Controls">
+      <fieldset class="start">
+        <legend><b>0</b> Start from</legend>
+        <label class="field"><span>Ready-made setup</span>
+          <select id="preset">
+            <option value="" selected>Choose a setup…</option>
+            <optgroup label="Four-zone benchmarks (paper)">
+              <option value="py55">Pyridine on the Au55 vertex</option>
+              <option value="py147">Pyridine on the Au147 vertex</option>
+              <option value="py147e">Pyridine on an Au147 edge atom (CN 8)</option>
+              <option value="py147f">Pyridine on an Au147 facet atom (CN 9)</option>
+              <option value="bpy55">4,4′-Bipyridine on the Au55 vertex</option>
+            </optgroup>
+            <optgroup label="NOA geometries">
+              <option value="bpyjx">Bipyridine junction between two Au147</option>
+              <option value="pico">Picocavity: adatom dimer from Au309, 8 Å gap</option>
+              <option value="rod">Pentatwinned Au rod, 10 nm, pyridine at the tip</option>
+            </optgroup>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend><b>1</b> Particle</legend>
+        <div class="row">
+          <label class="field"><span>Element</span>
+            <select id="element">
+              <option value="Au" selected>Au</option><option value="Ag">Ag</option><option value="Cu">Cu</option><option value="Pt">Pt</option><option value="Pd">Pd</option>
+            </select>
+          </label>
+          <label class="field"><span>Nearest-neighbour (Å)</span><input type="number" id="dnn" value="2.884" min="2" max="3.5" step="0.001"></label>
+        </div>
+        <label class="field"><span>Shape</span><select id="shape"></select></label>
+        <label class="field" id="size-box"><span>Size</span><select id="size"></select></label>
+        <div class="params" id="params-box" hidden></div>
+        <div class="target">
+          <label class="field"><span>Target size</span><input type="number" id="target" min="1" step="any" placeholder="e.g. 300"></label>
+          <label class="field unit"><span>&nbsp;</span><select id="target-unit"><option value="atoms">atoms</option><option value="nm">nm across</option></select></label>
+          <button class="btn" type="button" id="fit-target">Fit</button>
+        </div>
+        <p class="note" id="target-note" style="margin:0"></p>
+        <p class="note" id="cluster-info" style="margin:0"></p>
+        <label class="row"><input type="checkbox" id="relax" checked> Pre-relax with EMT (ASE parameters)</label>
+        <div class="row">
+          <label class="field"><span>Force threshold</span>
+            <select id="fmax"><option value="0.05">0.05 eV/Å (quick)</option><option value="0.01" selected>0.01 eV/Å</option><option value="0.005">0.005 eV/Å (tight)</option></select>
+          </label>
+        </div>
+        <p class="note" id="relax-info" style="margin:0"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend><b>2</b> Adsorption site</legend>
+        <label class="field"><span>Site type (coordination · GCN · count)</span><select id="site-class"></select></label>
+        <p class="note" style="margin:0">Or click a site marker in the viewer.</p>
+        <div class="row">
+          <button class="btn" type="button" id="add-adatom" title="Put one metal atom on the selected hollow site">Add adatom here</button>
+          <button class="btn quiet" type="button" id="clear-adatoms" hidden>Remove adatoms</button>
+        </div>
+        <p class="note" id="adatom-note" style="margin:0">Select a hollow site to add an adatom (picocavity). Its top site is then selected.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend><b>3</b> Molecule</legend>
+        <label class="field"><span>Molecule</span>
+          <select id="ads">
+            <option value="none">None</option>
+            <option value="CO">CO (C-bound)</option>
+            <option value="N2">N₂</option>
+            <option value="NO">NO (N-bound)</option>
+            <option value="py" selected>Pyridine (N-bound)</option>
+            <option value="bpy">4,4′-Bipyridine (N-bound)</option>
+            <option value="custom">Custom (XYZ)</option>
+          </select>
+        </label>
+        <div id="custom-box" class="field" hidden>
+          <span>XYZ (element x y z, Å)</span>
+          <textarea id="custom-xyz" spellcheck="false" placeholder="3&#10;water&#10;O  0.000  0.000  0.000&#10;H  0.757  0.586  0.000&#10;H -0.757  0.586  0.000"></textarea>
+          <label class="field"><span>Anchor atom (1-based index)</span><input type="number" id="anchor" value="1" min="1" step="1"></label>
+        </div>
+        <div class="row">
+          <label class="field"><span>Anchor–metal bond (Å)</span><input type="number" id="bond" value="2.25" min="1" max="4" step="0.01"></label>
+        </div>
+        <label class="row"><input type="checkbox" id="bond-auto" checked> Use the paper's N–Au distance</label>
+        <p class="note" id="bond-note" style="margin:0"></p>
+        <div class="row">
+          <label class="field"><span>Tilt (°)</span><input type="number" id="tilt" value="0" min="-90" max="90" step="5"></label>
+          <label class="field"><span>Azimuth (°)</span><input type="number" id="azimuth" value="0" step="15" disabled></label>
+        </div>
+        <label class="row"><input type="checkbox" id="auto-az" checked> Auto azimuth (largest clearance)</label>
+        <label class="field" id="torsion-box" hidden><span>Inter-ring torsion (°)</span><input type="number" id="torsion" value="0" min="-90" max="90" step="5"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><b>4</b> Junction</legend>
+        <label class="field"><span>Second particle</span>
+          <select id="junction">
+            <option value="off" selected>None (single particle)</option>
+            <option value="gap">Mirror dimer, set gap</option>
+            <option value="bridge">Mirror dimer, bridged by the molecule</option>
+          </select>
+        </label>
+        <label class="field" id="gap-box" hidden><span>Site-to-site gap (Å)</span><input type="number" id="gap" value="8" min="1" max="60" step="0.1"></label>
+        <p class="note" id="junction-note" style="margin:0" hidden></p>
+      </fieldset>
+
+      <fieldset>
+        <legend><b>5</b> Zones</legend>
+        <label class="field"><span>Partition</span>
+          <select id="scheme">
+            <option value="fourzone" selected>PCDEM-KXC four-zone embedding</option>
+            <option value="shells">Distance shells (generic)</option>
+          </select>
+        </label>
+        <div id="fz-only">
+          <div class="row">
+            <label class="field"><span>Zone 2: neighbour shells k</span>
+              <select id="k2"><option value="1" selected>k = 1 (site + neighbours)</option><option value="2">k = 2</option><option value="3">k = 3</option></select>
+            </label>
+            <label class="field"><span>Zone 3: 1e shells</span>
+              <select id="k3"><option value="1" selected>1 shell</option><option value="2">2 shells</option><option value="3">3 shells</option></select>
+            </label>
+          </div>
+          <p class="note" style="margin:0.5rem 0 0">Zone 1 is the molecule. Zone 2 holds 19-electron QM gold: the site atoms and k shells of their neighbours (k = 1 gives 7 atoms at a vertex, 9 at an edge, 10 on a facet). Zone 3 holds complete shells of one-electron QM gold around zone 2. Zone 4 is frozen bricks with the PCDEM-KXC response.</p>
+        </div>
+        <div id="shells-only" hidden>
+          <label class="field"><span>Number of zones</span>
+            <select id="nzones"><option>1</option><option>2</option><option>3</option><option selected>4</option></select>
+          </label>
+          <div class="row" id="radii">
+            <label class="field"><span>r₁ (Å)</span><input type="number" id="r1" value="3.0" min="0" step="0.1"></label>
+            <label class="field"><span>r₂ (Å)</span><input type="number" id="r2" value="5.5" min="0" step="0.1"></label>
+            <label class="field"><span>r₃ (Å)</span><input type="number" id="r3" value="8.0" min="0" step="0.1"></label>
+          </div>
+          <p class="note" style="margin:0">Shells of metal atoms by distance from the site point.</p>
+        </div>
+      </fieldset>
+    </aside>
+
+    <div class="stage">
+      <div>
+        <div class="viewer-wrap" id="viewer-wrap">
+          <canvas id="view" aria-label="3D view of the cluster and adsorbate"></canvas>
+          <div class="tip" id="tip"></div>
+          <div class="viewer-status" id="status" hidden>Building…</div>
+          <div class="viewer-legend" id="legend"></div>
+          <div class="viewer-buttons">
+            <button class="btn" type="button" id="focus-site">Focus site</button>
+            <button class="btn" type="button" id="reset-view">Reset view</button>
+          </div>
+        </div>
+        <div class="viewer-bar">
+          <label class="field"><span>Colour metal by</span>
+            <select id="color-by">
+              <option value="zone" selected>Zone</option>
+              <option value="element">Element</option>
+              <option value="cn">Coordination number</option>
+              <option value="gcn">Generalized CN</option>
+            </select>
+          </label>
+          <label class="field cut"><span>Cut-away <b id="cut-val">off</b></span><input type="range" id="cut" min="0" max="100" value="100"></label>
+          <div class="checks">
+            <label class="row"><input type="checkbox" id="show-sites" checked> Site markers</label>
+            <label class="row"><input type="checkbox" id="perspective"> Perspective</label>
+          </div>
+          <div class="checks">
+            <button class="btn" type="button" id="dl-png">Save PNG</button>
+            <label class="row"><input type="checkbox" id="png-transparent"> Transparent</label>
+          </div>
+        </div>
+        <p class="note" id="view-help">Drag to rotate · right-drag or Ctrl-drag to pan · scroll or pinch to zoom · click a marker to adsorb there · Shift-click atoms to measure distances and angles (Esc clears).</p>
+      </div>
+
+      <div class="facts" id="facts"></div>
+
+      <div>
+        <p class="h-sub">Before you run</p>
+        <ul class="checklist" id="checks"></ul>
+      </div>
+
+      <div>
+        <p class="h-sub">Export</p>
+        <div class="shift-controls">
+          <label class="field"><span>Atom order</span>
+            <select id="order"><option value="metal-first">Metal, then adsorbate</option><option value="ads-first">Adsorbate, then metal</option></select>
+          </label>
+          <label class="field"><span>Freeze in coord</span><select id="freeze"></select></label>
+          <label class="row" style="padding-bottom:0.45rem"><input type="checkbox" id="sort-metal" checked> Sort metal by distance from site</label>
+        </div>
+        <div class="row">
+          <button class="btn primary" type="button" id="dl-fourzone">Download four-zone input (.zip)</button>
+          <button class="btn" type="button" id="dl-coord">Download coord</button>
+          <button class="btn" type="button" id="dl-xyz">Download .xyz</button>
+          <button class="btn" type="button" id="dl-zones">Download zone lists</button>
+        </div>
+        <pre class="zone-pre" id="zone-pre"></pre>
+      </div>
+    </div>
+  </div>
+
+  <section class="method">
+    <h2>How the geometry is built</h2>
+    <h3>Particles</h3>
+    <ul>
+      <li><strong>Icosahedra</strong> are Mackay shells (13, 55, 147, 309, 561 … up to 8217 atoms, about 7 nm across). <strong>Cuboctahedra and truncated octahedra</strong> are fcc cuts; the truncated octahedra include the regular series 38, 201, 586, 1289, 2406, 4033 and 6266.</li>
+      <li><strong>Decahedra</strong> follow the Ino/Marks construction used by ASE: <em>p</em> and <em>q</em> atoms on the edges perpendicular and parallel to the five-fold axis, <em>r</em> the depth of the Marks notches (p = q = 2, r = 1 is the Marks 75). <strong>Pentatwinned nanorods</strong> are decahedra elongated along the axis, as in seed-grown Ag and Au wires.</li>
+      <li><strong>Single-crystal nanorods</strong> run along [001] with an octagonal {100}/{110} cross-section and {111}-chamfered ends. <strong>Cubes, octahedra and spheres</strong> are fcc cuts with optional corner and edge truncation. <strong>Triangular prisms</strong> stack close-packed (111) layers with an optional central twin plane; corners cut by a third of the edge give hexagonal plates.</li>
+      <li><strong>Target size</strong> picks the magic number, or the main size parameter of the shape, whose atom count or largest extent (plus one atomic diameter) is closest to the number you give. The limit is 20 000 atoms per particle.</li>
+    </ul>
+    <h3>Stability</h3>
+    <ul>
+      <li><strong>EMT pre-relaxation.</strong> The metal is relaxed with effective-medium theory (Jacobsen, Stoltze and Nørskov 1996) using the parameters, cutoff and smoothing of <code>ase.calculators.emt</code>, and the FIRE optimizer with ASE's default settings, to the chosen maximum force. This is the protocol of the four-zone paper, whose Mackay icosahedra were relaxed with EMT in ASE. On test particles the energies and forces agree with ASE 3.28 to 10<sup>−7</sup> eV and 10<sup>−8</sup> eV/Å, and the relaxed energies to 10<sup>−10</sup> eV. Adatoms are relaxed with the particle; the molecule is not.</li>
+      <li>EMT gives a physical starting structure (contracted surface bonds, no lattice strain from the ideal cut), not a DFT minimum. The checklist reports what is still worth a look before a calculation: residual forces, compressed contacts, atoms with CN ≤ 3, clashes between molecule and metal, overlapping particles, and the electron count.</li>
+    </ul>
+    <h3>Sites and molecules</h3>
+    <ul>
+      <li><strong>Sites.</strong> Surface atoms have fewer than 12 neighbours within 1.2 <em>d</em>. Top, bridge, 3-fold (fcc or hcp) and 4-fold hollow sites are grouped by the coordination numbers of their atoms and by the generalized coordination number (Calle-Vallejo et al.; CN<sub>max</sub> = 12, 18, 22, 26).</li>
+      <li><strong>Placement.</strong> The anchor atom sits on the outward site normal at the height that gives the requested bond to every site atom; the molecule is rigid. For pyridine and bipyridine on top sites the default N–Au distance is the paper's rigid full-DFT minimum: 4.28 bohr at a vertex (CN ≤ 6), 4.54 bohr at an edge (CN 7–8) and 4.75 bohr on a facet (CN ≥ 9). Auto azimuth scans the rotation about the normal in 5° steps for the largest clearance.</li>
+      <li><strong>Adatoms</strong> sit on the selected hollow at the nearest-neighbour distance from every site atom, the protrusion that forms a picocavity. <strong>Junctions</strong> mirror the particle through a plane normal to the site; with a bridging molecule the gap is 2<em>h</em> + <em>L</em>, so its far heavy atom binds the mirrored site at the same distance.</li>
+    </ul>
+    <h3>Four-zone partition</h3>
+    <ul>
+      <li>Zone 1 is the molecule (all-electron QM). Zone 2 is 19-electron QM gold (def2-TZVP, 60-electron ECP): the site atoms plus <em>k</em> shells of their direct neighbours. Zone 3 is one-electron QM gold: the first complete distance shells around zone 2, sorted by the shortest distance to any zone-2 atom, with a gap of at least 0.6 bohr starting a new shell (the rule of <code>select_qm_region.distance_shells</code>). Zone 4, the rest of the particle, is frozen one-electron bricks with the PCDEM-KXC response.</li>
+      <li>The download holds <code>coord</code> in bohr with zone 2 first, then zones 3 and 4 and the molecule, so <code>make_4zone_inputs.py coord V2SRC OUT --real 1-N --shells k</code> rebuilds the same partition. It also holds the preview of <code>PARTITION.txt</code> with electron counts for roles 1–3, the command, and an xyz copy.</li>
+    </ul>
+    <h3>Export</h3>
+    <ul>
+      <li><code>coord</code> is written in bohr (1 Å = 1.8897261 bohr); metal atoms can be marked <code>f</code> by zone. With distance shells, sorting the metal by distance keeps every zone a contiguous index range.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">© 2026 Nikhil Kumar · <a href="index.html">More tools</a></div>
+</footer>
+
+<script src="../theme.js"></script>
+<script src="cluster-core.js?v=4"></script>
+<script src="cluster-view.js?v=4"></script>
+<script src="cluster.js?v=5"></script>
+</body>
+</html>

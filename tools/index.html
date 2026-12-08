@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tools · Nikhil Kumar</title>
+  <meta name="description" content="Browser-based tools for vibrational spectroscopy, solvation and embedding calculations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="tool.css">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../index.html">Nikhil Kumar</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="index.html">Tools</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="theme-btn" type="button" id="theme-btn" aria-label="Toggle colour theme">Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tool-head">
+    <p class="eyebrow">Tools</p>
+    <h1>Small tools for spectra, solvents and gold.</h1>
+    <p class="lede muted">Browser-based helpers for the analysis steps that come up again and again in embedding and spectroscopy work. Everything runs locally in your browser.</p>
+    <p class="privacy">For setting up and analysing periodic TURBOMOLE (RIPER) calculations, see Manas Sharma’s <a href="https://ripertools.turbomole.org/">RIPER Tools</a>. These tools cover what it doesn’t.</p>
+  </div>
+
+  <ul class="tool-list" style="margin-bottom:4rem">
+    <li>
+      <div>
+        <h3><a href="vibrational.html">Vibrational spectrum workbench</a></h3>
+        <p>Overlay and broaden IR or Raman spectra from TURBOMOLE <code style="font-family:var(--mono);font-size:0.85em">vibspectrum</code> files or plain tables. Converts Raman activities to intensities and tabulates band shifts against a reference.</p>
+      </div>
+      <span class="status">Live</span>
+    </li>
+    <li>
+      <div>
+        <h3><a href="cluster.html">Gold cluster builder</a></h3>
+        <p>Au, Ag, Cu, Pt and Pd clusters and nanoparticles: icosahedra, Ino/Marks decahedra, pentatwinned and single-crystal nanorods, cubes, octahedra, spheres and triangular prisms, up to 20 000 atoms. Adds adatoms (picocavities) and mirror dimer junctions with a set gap or a bridging molecule, places adsorbates on sites ranked by generalized coordination number at the paper's metal–N distances, and pre-relaxes the metal with EMT in the browser. Pick a ready-made setup or a target size in atoms or nm, check the stability list, then export a four-zone PCDEM-KXC bundle (zone-ordered <code style="font-family:var(--mono);font-size:0.85em">coord</code>, partition preview, electron counts, run script) or plain coord and xyz.</p>
+      </div>
+      <span class="status">Live</span>
+    </li>
+    <li>
+      <div>
+        <h3>Solvent mixture helper for COSMO</h3>
+        <p>Dielectric constant and refractive index of binary solvent mixtures as COSMO input, plus solvatochromic shifts against experiment.</p>
+      </div>
+      <span class="status planned">Planned</span>
+    </li>
+    <li>
+      <div>
+        <h3>Method-vs-experiment comparison</h3>
+        <p>Overlay computed and measured absorption spectra, align and shift them, and report error statistics across a benchmark set.</p>
+      </div>
+      <span class="status planned">Planned</span>
+    </li>
+  </ul>
+</main>
+
+<footer class="foot">
+  <div class="wrap">© 2026 Nikhil Kumar · <a href="../index.html">Home</a></div>
+</footer>
+
+<script src="../theme.js"></script>
+</body>
+</html>
