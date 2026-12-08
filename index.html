@@ -3,281 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nikhil Kumar · Computational Physics</title>
+  <title>Nikhil Kumar · Computational Physics, FSU Jena</title>
   <meta name="description" content="Nikhil Kumar, PhD candidate in physics at Friedrich Schiller University Jena. Quantum-embedding methods for molecules in solvents and on gold nanoparticles.">
+  <meta property="og:title" content="Nikhil Kumar · Computational Physics">
+  <meta property="og:description" content="Quantum-embedding methods for molecules in solvents and on gold nanoparticles.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://987nikhil.github.io/">
+  <meta property="og:image" content="https://987nikhil.github.io/assets/portrait.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
 </head>
-<body>
+<body data-page="about" data-root="">
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="mark" href="#top">Nikhil Kumar</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#tools">Tools</a>
-      <a href="#talks">Talks</a>
-      <a href="#path">CV</a>
-      <a href="#contact">Contact</a>
+    <a class="mark" href="./">Nikhil <b>Kumar</b></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="./" data-nav="about">About</a>
+      <a href="research/" data-nav="research">Research</a>
+      <a href="publications/" data-nav="publications">Publications</a>
+      <a href="talks/" data-nav="talks">Talks</a>
+      <a href="tools/" data-nav="tools">Tools</a>
+      <a href="cv/" data-nav="cv">CV</a>
     </nav>
-    <button class="theme-btn" type="button" id="theme-btn" aria-label="Toggle colour theme">Theme</button>
+    <div class="head-actions">
+      <button class="search-btn" type="button" id="search-btn" aria-label="Search this site (Ctrl K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span><kbd>Ctrl K</kbd></span></button>
+      <button class="theme-btn" type="button" id="theme-btn" aria-label="Toggle colour theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
 </header>
 
-<main id="top" class="wrap">
+<main id="main" class="wrap">
 
   <div class="hero">
     <div>
-      <p class="eyebrow">PhD candidate · Physics · Jena</p>
-      <h1>Molecules in <em>real</em> environments, from first principles.</h1>
-      <p class="lede">I develop quantum-embedding methods that show how solvents and gold nanoparticles change what a molecule absorbs and how it vibrates.</p>
+      <p class="eyebrow">PhD candidate · Physics · Jena, DE</p>
+      <h1>Nikhil Kumar</h1>
+      <p class="lede">Quantum-embedding methods for molecules in solvents and on gold nanoparticles: what a molecule absorbs and how it vibrates once it has <em>real</em> surroundings.</p>
+      <p class="affil">
+        Computational Materials Science Group, <a href="https://www.cmsg.uni-jena.de/">Prof. Marek Sierka</a><br>
+        Otto Schott Institute of Materials Research, Friedrich Schiller University Jena<br>
+        Löbdergraben 32, 07743 Jena, Germany
+      </p>
+      <ul class="links" aria-label="Profiles">
+        <li><a href="mailto:nikhil.kumar@uni-jena.de"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>nikhil.kumar@uni-jena.de</a></li>
+        <li><a href="https://scholar.google.com/citations?user=_dvU0iQAAAAJ&amp;hl=en"><svg class="i" viewBox="0 0 24 24"><path d="M2 9.5 12 4l10 5.5-10 5.5z"/><path d="M6 11.7V16c3 2.6 9 2.6 12 0v-4.3"/></svg>Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0002-6940-8878"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.6 10v6M8.6 7.4v.1M11.6 10v6h1.6a3 3 0 0 0 0-6z"/></svg>ORCID</a></li>
+        <li><a href="https://www.researchgate.net/profile/Nikhil-Kumar-223/publications"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><text x="12" y="15.6" text-anchor="middle" font-size="8.5" font-family="sans-serif" font-weight="700" fill="currentColor" stroke="none">RG</text></svg>ResearchGate</a></li>
+        <li><a href="https://github.com/987nikhil"><svg class="i solid" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></li>
+        <li><a href="cv/"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>CV</a></li>
+      </ul>
     </div>
-    <div class="hero-side">
-      <img class="portrait" src="assets/portrait.png" alt="Portrait of Nikhil Kumar" width="250" height="250">
-      <div>
-        <p class="affil">Computational Materials Science group<br>Prof. Dr. Marek Sierka<br>Friedrich Schiller University Jena</p>
-        <ul class="profiles" style="margin-top:0.9rem">
-          <li><a href="https://scholar.google.com/citations?user=_dvU0iQAAAAJ&amp;hl=en">Google Scholar</a></li>
-          <li><a href="https://orcid.org/0000-0002-6940-8878">ORCID</a></li>
-          <li><a href="https://www.researchgate.net/profile/Nikhil-Kumar-223/publications">ResearchGate</a></li>
-        </ul>
-      </div>
-    </div>
+    <img class="portrait" src="assets/portrait.png" alt="Portrait of Nikhil Kumar" width="272" height="272">
   </div>
 
-  <section id="research">
+  <section id="about">
     <div class="sec-grid">
-      <p class="sec-label">01 — Research</p>
-      <div>
-        <h2>Bringing quantum accuracy to the places molecules actually live.</h2>
-        <p class="muted">A full quantum-mechanical treatment of a molecule together with its solvent or a metal nanoparticle is usually too expensive. My work builds and tests embedding models that keep first-principles accuracy where it matters and treat the surroundings more cheaply. My PhD sits in the DFG Collaborative Research Centre 1375 NOA (Nonlinear Optics down to Atomic scales), project A4.</p>
-
-        <div class="projects">
-          <article class="project">
-            <span class="tag">Molecules in solution</span>
-            <h3>When does the local solvent control the spectrum?</h3>
-            <p>I compare continuum solvation (LR-TDDFT with COSMO) against real-time TDDFT with atomistic periodic frozen-density embedding. The benchmark covers absorption spectra and solvatochromic shifts of 13 chromophore–solvent systems, including binary solvent mixtures.</p>
-            <p class="out">Manuscript for J. Chem. Theory Comput. in preparation</p>
-          </article>
-          <article class="project">
-            <span class="tag">Molecules on gold</span>
-            <h3>Four-zone density embedding of molecule–gold contacts</h3>
-            <p>I extended the QM/PCDEM-KXC embedding model in the RIPER module of TURBOMOLE (Fortran). I added a Pauli/exchange–correlation drive to the gold response and built a four-zone scheme. It is benchmarked against full DFT for vibrational shifts and static Raman responses of diatomics, pyridine and bipyridine on Au<sub>55</sub> and Au<sub>147</sub>.</p>
-            <p class="out">Manuscript in preparation</p>
-          </article>
-        </div>
-
-        <div class="earlier">
-          <p><strong>Earlier work.</strong> DFT studies of the structural, electronic and high-pressure properties of rare-earth and intermetallic compounds (SmMg, GdMg, NdN, AuAl<sub>2</sub>, AuGa<sub>2</sub>, AuIn<sub>2</sub>). I also developed a periodic basis set for amorphous IGZO in an industry project, and I provide DFT support to an experimental collaboration on a TiAlB MAB phase.</p>
-        </div>
+      <p class="sec-label">About</p>
+      <div class="prose">
+        <p>I am a computational physicist working on molecules that are not alone. A dye in a solvent, or a pyridine molecule on a gold nanoparticle, absorbs and vibrates differently from the same molecule in vacuum, and a full quantum-mechanical calculation of the molecule together with its surroundings is usually far too expensive.</p>
+        <p>I build and test embedding models that keep first-principles accuracy for the molecule and the atoms right next to it, and treat everything further away more cheaply. The methods go into the RIPER module of TURBOMOLE. My PhD is part of project A4 of the DFG Collaborative Research Centre 1375 <a href="https://www.noa.uni-jena.de/">NOA</a> (Nonlinear Optics down to Atomic scales), in <a href="https://www.cmsg.uni-jena.de/">Prof. Marek Sierka’s group</a> at Friedrich Schiller University Jena.</p>
+        <p>Before Jena I studied physics at SLIET Longowal and S.D. College Barnala, and used DFT to study rare-earth and gold intermetallics under pressure, including a summer at the Bhabha Atomic Research Centre. Some of the analysis scripts from my current work have turned into small <a href="tools/">browser tools</a> that anyone can use.</p>
+        <p style="margin-top:1.75rem"><a class="more-link" href="research/">What I work on, in more detail →</a></p>
       </div>
     </div>
   </section>
 
-  <section id="publications">
-    <div class="sec-grid">
-      <p class="sec-label">02 — Publications</p>
+  <section id="now">
+    <div class="split">
       <div>
-        <h2>Publications</h2>
-
-        <div class="pub-group">
-          <h3>In preparation</h3>
-          <ul class="pubs">
-            <li>
-              <span class="yr">2026</span>
-              <div>
-                <p class="title">Solvent-Model Sensitivity of TDDFT Absorption Spectra and Solvatochromic Shifts</p>
-                <p class="authors"><span class="me">Nikhil Kumar</span>, Pulkit Joshi, Manas Sharma, Marek Sierka</p>
-                <p class="venue">To be submitted to the Journal of Chemical Theory and Computation</p>
-              </div>
-            </li>
-            <li>
-              <span class="yr">2026</span>
-              <div>
-                <p class="title">Four-zone density embedding of molecule–gold contacts: vibrational shifts and static Raman response on gold nanoparticles</p>
-                <p class="authors"><span class="me">Nikhil Kumar</span> et al.</p>
-                <p class="venue">In preparation</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="pub-group">
-          <h3>Published</h3>
-          <ul class="pubs">
-            <li>
-              <span class="yr">2025</span>
-              <div>
-                <p class="title"><a href="https://doi.org/10.1007/978-981-96-7606-4_31">First-Principles Study of Structural and Electronic Properties of SmMg and GdMg Alloys</a></p>
-                <p class="authors"><span class="me">Nikhil Kumar</span>, M. M. Sinha, S. S. Verma, S. K. Singh</p>
-                <p class="venue">Multifunctional Materials for Electronics and Biomedical Devices, Springer Proceedings in Materials 80, 347–355</p>
-              </div>
-            </li>
-            <li>
-              <span class="yr">2025</span>
-              <div>
-                <p class="title"><a href="https://doi.org/10.1007/978-981-96-7606-4_32">Ab Initio Study of Structural and Thermodynamic Properties of Rare Earth Metal Alloy YbMg: Using DFT</a></p>
-                <p class="authors">S. K. Singh, T. Garg, Shweta, Deepmala, K. Rana, <span class="me">N. Kumar</span>, M. M. Sinha, K. Agheda</p>
-                <p class="venue">Multifunctional Materials for Electronics and Biomedical Devices, Springer Proceedings in Materials 80, 357–365</p>
-              </div>
-            </li>
-            <li>
-              <span class="yr">2023</span>
-              <div>
-                <p class="title"><a href="https://drive.google.com/file/d/1-KOFfbYIjQYM4conYqezdEzEkaIi00-D/view?usp=sharing">Structural, phase transitional &amp; magnetic properties of neodymium nitride under high pressure: a full potential study</a></p>
-                <p class="authors"><span class="me">Nikhil Kumar</span>, Sanjay Kumar Singh, Meena Kumari, S. S. Acharya</p>
-                <p class="venue">International Journal for Electro Computational World Knowledge Interface 5(1)</p>
-              </div>
-            </li>
-            <li>
-              <span class="yr">2023</span>
-              <div>
-                <p class="title"><a href="https://drive.google.com/file/d/1p7ginzsK_NbYWMj68BWuAx1hMZ7dxhE2/view">Ab-initio investigations of structural properties of Re-Mg (Re = Ce, Pr, Nd) alloy</a></p>
-                <p class="authors">Toshar Garg, Shweta, Aditi Rani, Sanjay Kumar Singh, <span class="me">Nikhil Kumar</span>, M. Kumari, S. S. Acharya</p>
-                <p class="venue">International Journal for Electro Computational World Knowledge Interface 5(1)</p>
-              </div>
-            </li>
-          </ul>
-        </div>
+        <div class="split-head"><h2>News</h2><a class="more-link" href="talks/">All talks →</a></div>
+        <ul class="news">
+          <li><time datetime="2026-12">Dec 2026</time><span>Released the <a href="tools/cluster.html">gold cluster builder</a>: EMT-relaxed nanoparticles, adsorption sites and four-zone embedding input, all in the browser.</span></li>
+          <li><time datetime="2026-08">Aug 2026</time><span>Poster at <a href="https://dft2026.com/">DFT 2026</a> in San Sebastián on periodic solvent embedding for TDDFT absorption spectra in pure and mixed solvents.</span></li>
+          <li><time datetime="2025-10">Oct 2025</time><span>Workshop on recent advances in electronic-structure calculations, University of Augsburg.</span></li>
+          <li><time datetime="2024-12">Dec 2024</time><span>Winter School in Theoretical Chemistry on solvation and embedding, University of Helsinki.</span></li>
+          <li><time datetime="2024-11">Nov 2024</time><span>School on the quantum chemistry of excited states, Babeș-Bolyai University, Cluj-Napoca.</span></li>
+          <li><time datetime="2024">2024</time><span>Started my PhD with Prof. Marek Sierka at FSU Jena, in CRC 1375 NOA, project A4.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="split-head"><h2>Tools</h2><a class="more-link" href="tools/">All tools →</a></div>
+        <ul class="teasers">
+          <li><a href="tools/cluster.html"><span class="k">Live · new</span><span class="t">Gold cluster builder</span><span class="d">Icosahedra, decahedra, rods and junctions up to 20 000 atoms, relaxed with EMT. Exports coord, xyz and four-zone PCDEM-KXC inputs.</span></a></li>
+          <li><a href="tools/vibrational.html"><span class="k">Live</span><span class="t">Vibrational spectrum workbench</span><span class="d">Overlay and broaden IR and Raman spectra from TURBOMOLE or plain tables, and tabulate band shifts.</span></a></li>
+          <li><a href="tools/"><span class="k">Planned</span><span class="t">COSMO solvent-mixture helper</span><span class="d">Dielectric constant and refractive index of binary mixtures as COSMO input.</span></a></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section id="tools">
+  <section id="selected">
     <div class="sec-grid">
-      <p class="sec-label">03 — Tools</p>
+      <p class="sec-label">Selected work</p>
       <div>
-        <h2>Web tools for spectroscopy and embedding</h2>
-        <p class="muted">Small browser-based tools that grew out of my own analysis work. They run entirely in your browser; nothing you load is uploaded. They complement Manas Sharma’s <a href="https://ripertools.turbomole.org/">RIPER Tools</a> for periodic TURBOMOLE calculations.</p>
-        <ul class="pubs" style="margin-top:2rem">
-          <li>
-            <span class="yr">Live</span>
+        <div class="split-head"><h2>Papers</h2><a class="more-link" href="publications/">All publications →</a></div>
+        <ul class="pubs">
+          <li class="pub">
+            <span class="badge prep">JCTC · prep</span>
             <div>
-              <p class="title"><a href="tools/vibrational.html">Vibrational spectrum workbench</a></p>
-              <p class="authors">Overlay and broaden IR or Raman spectra from TURBOMOLE <code style="font-family:var(--mono);font-size:0.85em">vibspectrum</code> files or plain tables, convert Raman activities to intensities, and tabulate band shifts between a free molecule, an adsorbed one and experiment.</p>
+              <p class="title">Solvent-model sensitivity of TDDFT absorption spectra and solvatochromic shifts</p>
+              <p class="authors"><span class="me">Nikhil Kumar</span>, Pulkit Joshi, Manas Sharma, Marek Sierka</p>
+              <p class="venue">To be submitted to the Journal of Chemical Theory and Computation</p>
             </div>
           </li>
-          <li>
-            <span class="yr">Live</span>
+          <li class="pub">
+            <span class="badge prep">In prep</span>
             <div>
-              <p class="title"><a href="tools/cluster.html">Gold cluster builder</a></p>
-              <p class="authors">Build magic-number metal clusters, place a molecule on a top, bridge or hollow site, split the metal into zones around the contact, and export TURBOMOLE <code style="font-family:var(--mono);font-size:0.85em">coord</code> or xyz.</p>
+              <p class="title">Four-zone density embedding of molecule–gold contacts: vibrational shifts and static Raman response on gold nanoparticles</p>
+              <p class="authors"><span class="me">Nikhil Kumar</span> et al.</p>
+              <p class="venue">Manuscript in preparation</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="badge">Springer</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1007/978-981-96-7606-4_31">First-principles study of structural and electronic properties of SmMg and GdMg alloys</a></p>
+              <p class="authors"><span class="me">Nikhil Kumar</span>, M. M. Sinha, S. S. Verma, S. K. Singh</p>
+              <p class="venue">Springer Proceedings in Materials 80, 347–355 (2025)</p>
             </div>
           </li>
         </ul>
-        <p style="margin-top:1.5rem"><a href="tools/index.html">All tools →</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="talks">
-    <div class="sec-grid">
-      <p class="sec-label">04 — Talks &amp; posters</p>
-      <div>
-        <h2>Talks and posters</h2>
-        <ul class="timeline">
-          <li><span class="when">Aug 2026</span><span class="kind">Poster</span><span class="what"><strong>Beyond the dielectric continuum: benchmarking periodic solvent embedding for TDDFT absorption spectra of organic chromophores in pure and mixed solvents</strong> · <a href="https://dft2026.com/">DFT 2026</a>, Donostia/San Sebastián, Spain</span></li>
-          <li><span class="when">Dec 2024</span><span class="kind">Invited</span><span class="what"><strong>Interaction with international/national researchers</strong> · <a href="https://www.youtube.com/watch?v=8M6Gb6hqrvY">1st AIP International Winter School</a>, S.D. College Barnala, India</span></li>
-          <li><span class="when">Mar 2024</span><span class="kind">Talk</span><span class="what"><strong>Structural and electronic properties of SmMg and GdMg alloys</strong> · <a href="https://sliet.ac.in/wp-content/uploads/2023/10/leaflet-2024.pdf">Advanced &amp; Emerging Materials for Technological Applications</a>, SLIET Longowal, India</span></li>
-          <li><span class="when">Jan 2024</span><span class="kind">Talk</span><span class="what"><strong>Structural and electronic properties of RhAl under high pressure</strong> · Recent Advancement in Sustainable Nano-Science and Technology, IIS University, Jaipur, India</span></li>
-          <li><span class="when">Oct 2023</span><span class="kind">Talk</span><span class="what"><strong>AuAl<sub>2</sub>, AuGa<sub>2</sub> and AuIn<sub>2</sub> under high pressure</strong> · <a href="https://sites.google.com/view/nssp2023">10th IAPT National Student Symposium on Physics</a>, Chandigarh, India</span></li>
-        </ul>
-        <details class="more">
-          <summary>Earlier talks and posters (2021–2023)</summary>
-          <ul class="timeline" style="margin-top:1rem">
-            <li><span class="when">Sep 2023</span><span class="kind">Talk</span><span class="what"><strong>Structural properties of GdMg and SmMg under high pressure</strong> · National Symposium on Advancements on Various Fields of Physics, online</span></li>
-            <li><span class="when">May 2023</span><span class="kind">Talk</span><span class="what"><strong>Neodymium nitride under high pressure and temperature</strong> · <a href="https://youtu.be/rVjVn4EE8TM">6th National Conference on Advanced Materials and Radiation Physics</a>, SLIET Longowal, India</span></li>
-            <li><span class="when">Mar 2023</span><span class="kind">Invited</span><span class="what"><strong><a href="https://youtu.be/6ZhYBeTxN20">Motivation for research &amp; exploration of the world</a></strong> · S.D. College Barnala, India</span></li>
-            <li><span class="when">Oct 2022</span><span class="kind">Poster</span><span class="what"><strong>Lanthanum telluride under high pressure</strong> · <a href="https://www.iitr.ac.in/epqm/">E-QMAT</a>, IIT Roorkee, India</span></li>
-            <li><span class="when">Oct 2022</span><span class="kind">Poster</span><span class="what"><strong>Lanthanum telluride under high pressure</strong> · <a href="https://www.cond-mat.de/events/correl22/">Autumn School on Correlated Electrons</a>, Forschungszentrum Jülich, Germany</span></li>
-            <li><span class="when">Apr 2022</span><span class="kind">Poster</span><span class="what"><strong>Physical properties of NdN under high pressure and temperature</strong> · ICTP Yambo Code School, online</span></li>
-            <li><span class="when">Feb 2022</span><span class="kind">Talk</span><span class="what"><strong>Physical properties of NdN under high pressure and temperature</strong> · <a href="https://www.sgtbcollege.org.in/psc2022/">25th Punjab Science Congress</a>, online</span></li>
-            <li><span class="when">Dec 2021</span><span class="kind">Talk</span><span class="what"><strong>Thermophysical properties of neodymium nitride</strong> · <a href="https://sites.google.com/view/icmm-cblu-2021/home">ICMM 2021</a>, Chaudhary Bansi Lal University, Bhiwani, India</span></li>
-            <li><span class="when">Nov 2021</span><span class="kind">Talk</span><span class="what"><strong>Neodymium nitride under high pressure</strong> · 8th IAPT National Student Symposium on Physics, Bengaluru, India</span></li>
-            <li><span class="when">Jul 2021</span><span class="kind">Talk</span><span class="what"><strong>High-pressure phase transition of neodymium nitride</strong> · <a href="https://jcdavdasuya.org/ConferenceReport.html">Recent Advances in Material Sciences and Research</a>, online</span></li>
-          </ul>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section id="path">
-    <div class="sec-grid">
-      <p class="sec-label">05 — CV</p>
-      <div>
-        <h2>Education and experience</h2>
-        <div class="path">
-          <div class="path-col">
-            <h4>Education</h4>
-            <div class="entry">
-              <p class="when">2024 – present</p>
-              <h3>PhD in Physics</h3>
-              <p>Friedrich Schiller University Jena. Thesis: <em>Modeling the nonlinear optical response of functionalized surfaces</em>. Supervisor: <a href="https://www.cmsg.uni-jena.de/66/prof-dr-marek-sierka">Prof. Dr. Marek Sierka</a>.</p>
-            </div>
-            <div class="entry">
-              <p class="when">2022 – 2024</p>
-              <h3>MSc in Physics</h3>
-              <p>Sant Longowal Institute of Engineering and Technology. Thesis on SmMg and GdMg alloys from first principles.</p>
-            </div>
-            <div class="entry">
-              <p class="when">2019 – 2022</p>
-              <h3>BSc in Physics, Chemistry and Mathematics</h3>
-              <p>S.D. College, Barnala.</p>
-            </div>
-          </div>
-          <div class="path-col">
-            <h4>Experience</h4>
-            <div class="entry">
-              <p class="when">2024 – present</p>
-              <h3>Doctoral Researcher</h3>
-              <p>Otto Schott Institute of Materials Research, Jena. Embedding-method development in TURBOMOLE; teaching assistant for Advanced Computational Materials Science.</p>
-            </div>
-            <div class="entry">
-              <p class="when">Summer 2023</p>
-              <h3>Summer Research Fellow</h3>
-              <p>Bhabha Atomic Research Centre, Mumbai. High-pressure DFT of AuAl<sub>2</sub>, AuGa<sub>2</sub> and AuIn<sub>2</sub>, funded by the IAS-INSA-NASI Summer Research Fellowship.</p>
-            </div>
-            <div class="entry">
-              <p class="when">Spring 2023</p>
-              <h3>Guest Faculty, Physics</h3>
-              <p>Sant Longowal Institute of Engineering and Technology.</p>
-            </div>
-          </div>
-        </div>
-
-        <h3 style="margin-top:3.5rem; margin-bottom:1.25rem">Methods and tools</h3>
-        <dl class="skills">
-          <dt>Methods</dt><dd>Molecular and periodic DFT, LR- and RT-TDDFT, COSMO solvation, periodic frozen-density embedding, QM/PCDEM embedding of metal nanoparticles, vibrational and Raman analysis, molecular dynamics</dd>
-          <dt>Codes</dt><dd>TURBOMOLE (RIPER, COSMO), WIEN2k, Quantum ESPRESSO, Materials Studio</dd>
-          <dt>Programming</dt><dd>Fortran (TURBOMOLE development), Python, Bash, Git, LaTeX</dd>
-          <dt>Computing</dt><dd>Linux, SLURM, HPC clusters</dd>
-          <dt>Languages</dt><dd>English, Hindi and Punjabi; German (A1)</dd>
-        </dl>
-
-        <h3 style="margin-top:3rem; margin-bottom:1.25rem">Schools and awards</h3>
-        <ul class="timeline">
-          <li><span class="when">Oct 2025</span><span class="kind">School</span><span class="what"><a href="https://www.uni-augsburg.de/en/forschung/einrichtungen/institute/caaps/veranstaltungen/caaps-workshops/past-workshops/recent-advancements-in-electronic-structure-calculations/">Recent advancements in electronic structure calculations</a>, University of Augsburg</span></li>
-          <li><span class="when">Dec 2024</span><span class="kind">School</span><span class="what"><a href="http://www.chem.helsinki.fi/ws2024.html">Winter School in Theoretical Chemistry: Solvation and Embedding</a>, University of Helsinki</span></li>
-          <li><span class="when">Nov 2024</span><span class="kind">School</span><span class="what"><a href="https://molcas.org/QCES/schedule.html">Quantum Chemistry of Excited States</a>, Babeș-Bolyai University, Cluj-Napoca</span></li>
-          <li><span class="when">2023</span><span class="kind">Award</span><span class="what">IAS-INSA-NASI Summer Research Fellowship</span></li>
-          <li><span class="when">2020 – 2022</span><span class="kind">Award</span><span class="what">Nishkam Fellowship, Sikh Human Development Foundation</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="sec-grid">
-      <p class="sec-label">06 — Contact</p>
-      <div>
-        <h2><a href="mailto:nikhil.kumar@uni-jena.de">nikhil.kumar@uni-jena.de</a></h2>
-        <p class="muted">Otto Schott Institute of Materials Research, Friedrich Schiller University Jena, Germany. Happy to talk about embedding methods, TDDFT and collaborations.</p>
       </div>
     </div>
   </section>
@@ -285,9 +139,22 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap">© 2026 Nikhil Kumar</div>
+  <div class="wrap">
+    <div>
+      <p class="name">Nikhil Kumar</p>
+      <p>Otto Schott Institute of Materials Research, Friedrich Schiller University Jena</p>
+      <p>© 2026 · Plain HTML, no trackers or cookies · Press <kbd>Ctrl K</kbd> to search</p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="mailto:nikhil.kumar@uni-jena.de">Email</a>
+      <a href="https://scholar.google.com/citations?user=_dvU0iQAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://orcid.org/0000-0002-6940-8878">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Nikhil-Kumar-223/publications">ResearchGate</a>
+      <a href="https://github.com/987nikhil">GitHub</a>
+    </nav>
+  </div>
 </footer>
 
-<script src="theme.js"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>

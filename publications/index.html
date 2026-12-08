@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications · Nikhil Kumar</title>
+  <meta name="description" content="Publications and manuscripts in preparation by Nikhil Kumar, with BibTeX.">
+  <meta property="og:title" content="Publications · Nikhil Kumar">
+  <meta property="og:image" content="https://987nikhil.github.io/assets/portrait.png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=3">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body data-page="publications" data-root="../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../">Nikhil <b>Kumar</b></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../" data-nav="about">About</a>
+      <a href="../research/" data-nav="research">Research</a>
+      <a href="../publications/" data-nav="publications">Publications</a>
+      <a href="../talks/" data-nav="talks">Talks</a>
+      <a href="../tools/" data-nav="tools">Tools</a>
+      <a href="../cv/" data-nav="cv">CV</a>
+    </nav>
+    <div class="head-actions">
+      <button class="search-btn" type="button" id="search-btn" aria-label="Search this site (Ctrl K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span><kbd>Ctrl K</kbd></span></button>
+      <button class="theme-btn" type="button" id="theme-btn" aria-label="Toggle colour theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <div class="page-head">
+    <p class="eyebrow">Publications</p>
+    <h1>Papers</h1>
+    <p class="lede">Two manuscripts in preparation from my PhD, and four papers from my MSc work on intermetallics. Authors are listed as in each paper.</p>
+    <p class="muted" style="font-size:0.9rem;margin-top:1rem">Also on <a href="https://scholar.google.com/citations?user=_dvU0iQAAAAJ&amp;hl=en">Google Scholar</a>, <a href="https://orcid.org/0000-0002-6940-8878">ORCID</a> and <a href="https://www.researchgate.net/profile/Nikhil-Kumar-223/publications">ResearchGate</a>.</p>
+    <div class="page-tools" data-filter="pub-list">
+      <input class="filter" type="search" placeholder="Filter by title, author, year…" aria-label="Filter publications">
+      <div class="chips" role="group" aria-label="Type">
+        <button class="chip" type="button" data-kind="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-kind="prep" aria-pressed="false">In preparation</button>
+        <button class="chip" type="button" data-kind="journal" aria-pressed="false">Journal</button>
+        <button class="chip" type="button" data-kind="proc" aria-pressed="false">Proceedings</button>
+      </div>
+      <span class="count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div>
+    <div id="pub-list">
+
+      <div data-group>
+        <p class="year-head">In preparation</p>
+        <ul class="pubs">
+          <li class="pub" data-item data-kind="prep" id="solvent-tddft">
+            <span class="badge prep">JCTC · prep</span>
+            <div>
+              <p class="title">Solvent-model sensitivity of TDDFT absorption spectra and solvatochromic shifts</p>
+              <p class="authors"><span class="me">Nikhil Kumar</span>, Pulkit Joshi, Manas Sharma, Marek Sierka</p>
+              <p class="venue">To be submitted to the Journal of Chemical Theory and Computation</p>
+              <div class="acts">
+                <button class="act" type="button" data-toggle="sum-solvent" aria-expanded="false">Summary</button>
+                <a class="act" href="../research/#solvation">Project</a>
+              </div>
+              <div class="panel-text" id="sum-solvent" hidden><p>A comparison of linear-response TDDFT with the COSMO continuum model and real-time TDDFT with atomistic periodic frozen-density embedding, for absorption spectra and solvatochromic shifts of 13 chromophore–solvent combinations, including binary solvent mixtures.</p></div>
+            </div>
+          </li>
+          <li class="pub" data-item data-kind="prep" id="fourzone">
+            <span class="badge prep">In prep</span>
+            <div>
+              <p class="title">Four-zone density embedding of molecule–gold contacts: vibrational shifts and static Raman response on gold nanoparticles</p>
+              <p class="authors"><span class="me">Nikhil Kumar</span> et al.</p>
+              <p class="venue">Manuscript in preparation</p>
+              <div class="acts">
+                <button class="act" type="button" data-toggle="sum-fourzone" aria-expanded="false">Summary</button>
+                <a class="act" href="../research/#gold">Project</a>
+                <a class="act" href="../tools/cluster.html">Tool</a>
+              </div>
+              <div class="panel-text" id="sum-fourzone" hidden><p>An extension of QM/PCDEM embedding in the RIPER module of TURBOMOLE with a Pauli and exchange–correlation drive for the gold response and a four-zone partition of the particle, benchmarked against full DFT for vibrational shifts and static Raman responses of diatomics, pyridine and bipyridine on Au<sub>55</sub> and Au<sub>147</sub>.</p></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div data-group>
+        <p class="year-head">2025</p>
+        <ul class="pubs">
+          <li class="pub" data-item data-kind="proc" id="kumar2025smmg">
+            <span class="badge">Springer</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1007/978-981-96-7606-4_31">First-principles study of structural and electronic properties of SmMg and GdMg alloys</a></p>
+              <p class="authors"><span class="me">Nikhil Kumar</span>, M. M. Sinha, S. S. Verma, S. K. Singh</p>
+              <p class="venue">Multifunctional Materials for Electronics and Biomedical Devices, Springer Proceedings in Materials 80, 347–355 (2025)</p>
+              <div class="acts">
+                <a class="act" href="https://doi.org/10.1007/978-981-96-7606-4_31">DOI</a>
+                <button class="act" type="button" data-toggle="bib-1" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="bib" id="bib-1" hidden><pre id="bib-1-t">@inproceedings{kumar2025smmg,
+  title     = {First-Principles Study of Structural and Electronic Properties of {SmMg} and {GdMg} Alloys},
+  author    = {Kumar, Nikhil and Sinha, M. M. and Verma, S. S. and Singh, S. K.},
+  booktitle = {Multifunctional Materials for Electronics and Biomedical Devices},
+  series    = {Springer Proceedings in Materials},
+  volume    = {80},
+  pages     = {347--355},
+  publisher = {Springer},
+  year      = {2025},
+  doi       = {10.1007/978-981-96-7606-4_31}
+}</pre><button class="act" type="button" data-copy="bib-1-t" data-msg="BibTeX copied">Copy</button></div>
+            </div>
+          </li>
+          <li class="pub" data-item data-kind="proc" id="singh2025ybmg">
+            <span class="badge">Springer</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1007/978-981-96-7606-4_32">Ab initio study of structural and thermodynamic properties of rare earth metal alloy YbMg: using DFT</a></p>
+              <p class="authors">S. K. Singh, T. Garg, Shweta, Deepmala, K. Rana, <span class="me">N. Kumar</span>, M. M. Sinha, K. Agheda</p>
+              <p class="venue">Multifunctional Materials for Electronics and Biomedical Devices, Springer Proceedings in Materials 80, 357–365 (2025)</p>
+              <div class="acts">
+                <a class="act" href="https://doi.org/10.1007/978-981-96-7606-4_32">DOI</a>
+                <button class="act" type="button" data-toggle="bib-2" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="bib" id="bib-2" hidden><pre id="bib-2-t">@inproceedings{singh2025ybmg,
+  title     = {Ab Initio Study of Structural and Thermodynamic Properties of Rare Earth Metal Alloy {YbMg}: Using {DFT}},
+  author    = {Singh, S. K. and Garg, T. and Shweta and Deepmala and Rana, K. and Kumar, N. and Sinha, M. M. and Agheda, K.},
+  booktitle = {Multifunctional Materials for Electronics and Biomedical Devices},
+  series    = {Springer Proceedings in Materials},
+  volume    = {80},
+  pages     = {357--365},
+  publisher = {Springer},
+  year      = {2025},
+  doi       = {10.1007/978-981-96-7606-4_32}
+}</pre><button class="act" type="button" data-copy="bib-2-t" data-msg="BibTeX copied">Copy</button></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div data-group>
+        <p class="year-head">2023</p>
+        <ul class="pubs">
+          <li class="pub" data-item data-kind="journal" id="kumar2023ndn">
+            <span class="badge">Journal</span>
+            <div>
+              <p class="title"><a href="https://drive.google.com/file/d/1-KOFfbYIjQYM4conYqezdEzEkaIi00-D/view?usp=sharing">Structural, phase transitional &amp; magnetic properties of neodymium nitride under high pressure: a full potential study</a></p>
+              <p class="authors"><span class="me">Nikhil Kumar</span>, Sanjay Kumar Singh, Meena Kumari, S. S. Acharya</p>
+              <p class="venue">International Journal for Electro Computational World Knowledge Interface 5(1) (2023)</p>
+              <div class="acts">
+                <a class="act" href="https://drive.google.com/file/d/1-KOFfbYIjQYM4conYqezdEzEkaIi00-D/view?usp=sharing">PDF</a>
+                <button class="act" type="button" data-toggle="bib-3" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="bib" id="bib-3" hidden><pre id="bib-3-t">@article{kumar2023ndn,
+  title   = {Structural, Phase Transitional \&amp; Magnetic Properties of Neodymium Nitride under High Pressure: A Full Potential Study},
+  author  = {Kumar, Nikhil and Singh, Sanjay Kumar and Kumari, Meena and Acharya, S. S.},
+  journal = {International Journal for Electro Computational World Knowledge Interface},
+  volume  = {5},
+  number  = {1},
+  year    = {2023}
+}</pre><button class="act" type="button" data-copy="bib-3-t" data-msg="BibTeX copied">Copy</button></div>
+            </div>
+          </li>
+          <li class="pub" data-item data-kind="journal" id="garg2023remg">
+            <span class="badge">Journal</span>
+            <div>
+              <p class="title"><a href="https://drive.google.com/file/d/1p7ginzsK_NbYWMj68BWuAx1hMZ7dxhE2/view">Ab-initio investigations of structural properties of Re-Mg (Re = Ce, Pr, Nd) alloy</a></p>
+              <p class="authors">Toshar Garg, Shweta, Aditi Rani, Sanjay Kumar Singh, <span class="me">Nikhil Kumar</span>, M. Kumari, S. S. Acharya</p>
+              <p class="venue">International Journal for Electro Computational World Knowledge Interface 5(1) (2023)</p>
+              <div class="acts">
+                <a class="act" href="https://drive.google.com/file/d/1p7ginzsK_NbYWMj68BWuAx1hMZ7dxhE2/view">PDF</a>
+                <button class="act" type="button" data-toggle="bib-4" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="bib" id="bib-4" hidden><pre id="bib-4-t">@article{garg2023remg,
+  title   = {Ab-initio Investigations of Structural Properties of {Re-Mg} ({Re} = {Ce}, {Pr}, {Nd}) Alloy},
+  author  = {Garg, Toshar and Shweta and Rani, Aditi and Singh, Sanjay Kumar and Kumar, Nikhil and Kumari, M. and Acharya, S. S.},
+  journal = {International Journal for Electro Computational World Knowledge Interface},
+  volume  = {5},
+  number  = {1},
+  year    = {2023}
+}</pre><button class="act" type="button" data-copy="bib-4-t" data-msg="BibTeX copied">Copy</button></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+    <p class="empty">No publication matches that filter.</p>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="name">Nikhil Kumar</p>
+      <p>Otto Schott Institute of Materials Research, Friedrich Schiller University Jena</p>
+      <p>© 2026 · Plain HTML, no trackers or cookies · Press <kbd>Ctrl K</kbd> to search</p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="mailto:nikhil.kumar@uni-jena.de">Email</a>
+      <a href="https://scholar.google.com/citations?user=_dvU0iQAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://orcid.org/0000-0002-6940-8878">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Nikhil-Kumar-223/publications">ResearchGate</a>
+      <a href="https://github.com/987nikhil">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js?v=3"></script>
+</body>
+</html>
