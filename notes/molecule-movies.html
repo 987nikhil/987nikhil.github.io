@@ -56,6 +56,7 @@
     <div class="note-body">
 
 <p>Every film on this site, from the solvent box on the home page to the gold cluster on the Tools page, is rendered by a few hundred lines of Python built on numpy, with no molecular-graphics package involved. The trick that makes it practical is that a movie is just a function of time.</p>
+<p>The code is open source as <a href="https://github.com/987nikhil/molecule-movies">molecule-movies</a> on GitHub (MIT licence), with two small examples to start from.</p>
 
 <h2>A movie is <code>frame(t)</code></h2>
 <p>Each movie is a module with five names: the output file, a frame folder, the duration, the frame rate, and a function <code>frame(t)</code> that returns an image for time <em>t</em> in seconds. A driver script calls it for every frame in parallel and hands the frames to ffmpeg. Camera paths, fades, captions and colour changes are ordinary arithmetic on <em>t</em>, usually through a smooth step so that nothing starts or stops abruptly.</p>
