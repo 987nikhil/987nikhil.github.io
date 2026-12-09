@@ -5,13 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Publications · Nikhil Kumar</title>
   <meta name="description" content="Publications and manuscripts in preparation by Nikhil Kumar, with BibTeX.">
+  <link rel="canonical" href="https://987nikhil.github.io/publications/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nikhil Kumar">
   <meta property="og:title" content="Publications · Nikhil Kumar">
+  <meta property="og:description" content="Publications and manuscripts in preparation by Nikhil Kumar, with BibTeX.">
+  <meta property="og:url" content="https://987nikhil.github.io/publications/">
   <meta property="og:image" content="https://987nikhil.github.io/assets/portrait.jpg">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=5">
+  <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../style.css?v=6">
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -54,6 +60,7 @@
         <button class="chip" type="button" data-kind="proc" aria-pressed="false">Proceedings</button>
       </div>
       <span class="count" aria-live="polite"></span>
+      <button class="act export-bib" type="button" data-bib-export>Download all BibTeX</button>
     </div>
   </div>
 
@@ -63,7 +70,7 @@
       <div data-group>
         <p class="year-head">In preparation</p>
         <ul class="pubs">
-          <li class="pub" data-item data-kind="prep" id="solvent-tddft">
+          <li class="pub has-thumb" data-item data-kind="prep" id="solvent-tddft">
             <span class="badge prep">JCTC · prep</span>
             <div>
               <p class="title">Solvent-model sensitivity of TDDFT absorption spectra and solvatochromic shifts</p>
@@ -75,8 +82,9 @@
               </div>
               <div class="panel-text" id="sum-solvent" hidden><p>A comparison of linear-response TDDFT with the COSMO continuum model and real-time TDDFT with atomistic periodic frozen-density embedding, for absorption spectra and solvatochromic shifts of 13 chromophore–solvent combinations, including binary solvent mixtures.</p></div>
             </div>
+            <span class="pub-thumb"><video muted loop playsinline preload="none" poster="../assets/movies/pub_solvent.jpg" aria-label="Animation: Aniline in a periodic box of explicit water molecules, turning"><source src="../assets/movies/pub_solvent.mp4" type="video/mp4"></video></span>
           </li>
-          <li class="pub" data-item data-kind="prep" id="fourzone">
+          <li class="pub has-thumb" data-item data-kind="prep" id="fourzone">
             <span class="badge prep">In prep</span>
             <div>
               <p class="title">Four-zone density embedding of molecule–gold contacts: vibrational shifts and static Raman response on gold nanoparticles</p>
@@ -89,6 +97,7 @@
               </div>
               <div class="panel-text" id="sum-fourzone" hidden><p>An extension of QM/PCDEM embedding in the RIPER module of TURBOMOLE with a Pauli and exchange–correlation drive for the gold response and a four-zone partition of the particle, benchmarked against full DFT for vibrational shifts and static Raman responses of diatomics, pyridine and bipyridine on Au<sub>55</sub> and Au<sub>147</sub>.</p></div>
             </div>
+            <span class="pub-thumb"><video muted loop playsinline preload="none" poster="../assets/movies/pub_fourzone.jpg" aria-label="Animation: Pyridine on a gold nanoparticle coloured by the four embedding zones, turning"><source src="../assets/movies/pub_fourzone.mp4" type="video/mp4"></video></span>
           </li>
         </ul>
       </div>
@@ -96,7 +105,7 @@
       <div data-group>
         <p class="year-head">2025</p>
         <ul class="pubs">
-          <li class="pub" data-item data-kind="proc" id="kumar2025smmg">
+          <li class="pub has-thumb" data-item data-kind="proc" id="kumar2025smmg">
             <span class="badge">Springer</span>
             <div>
               <p class="title"><a href="https://doi.org/10.1007/978-981-96-7606-4_31">First-principles study of structural and electronic properties of SmMg and GdMg alloys</a></p>
@@ -118,8 +127,9 @@
   doi       = {10.1007/978-981-96-7606-4_31}
 }</pre><button class="act" type="button" data-copy="bib-1-t" data-msg="BibTeX copied">Copy</button></div>
             </div>
+            <span class="pub-thumb"><video muted loop playsinline preload="none" poster="../assets/movies/pub_smmg.jpg" aria-label="Animation: CsCl-type crystal block switching between SmMg and GdMg"><source src="../assets/movies/pub_smmg.mp4" type="video/mp4"></video></span>
           </li>
-          <li class="pub" data-item data-kind="proc" id="singh2025ybmg">
+          <li class="pub has-thumb" data-item data-kind="proc" id="singh2025ybmg">
             <span class="badge">Springer</span>
             <div>
               <p class="title"><a href="https://doi.org/10.1007/978-981-96-7606-4_32">Ab initio study of structural and thermodynamic properties of rare earth metal alloy YbMg: using DFT</a></p>
@@ -141,6 +151,7 @@
   doi       = {10.1007/978-981-96-7606-4_32}
 }</pre><button class="act" type="button" data-copy="bib-2-t" data-msg="BibTeX copied">Copy</button></div>
             </div>
+            <span class="pub-thumb"><video muted loop playsinline preload="none" poster="../assets/movies/pub_ybmg.jpg" aria-label="Animation: CsCl-type YbMg crystal block with thermal motion"><source src="../assets/movies/pub_ybmg.mp4" type="video/mp4"></video></span>
           </li>
         </ul>
       </div>
@@ -148,12 +159,12 @@
       <div data-group>
         <p class="year-head">2023</p>
         <ul class="pubs">
-          <li class="pub" data-item data-kind="journal" id="kumar2023ndn">
+          <li class="pub has-thumb" data-item data-kind="journal" id="kumar2023ndn">
             <span class="badge">Journal</span>
             <div>
               <p class="title"><a href="https://drive.google.com/file/d/1-KOFfbYIjQYM4conYqezdEzEkaIi00-D/view?usp=sharing">Structural, phase transitional &amp; magnetic properties of neodymium nitride under high pressure: a full potential study</a></p>
               <p class="authors"><span class="me">Nikhil Kumar</span>, Sanjay Kumar Singh, Meena Kumari, S. S. Acharya</p>
-              <p class="venue">International Journal for Electro Computational World Knowledge Interface 5(1) (2023)</p>
+              <p class="venue">International Journal for Electro Computational World Knowledge Interface 5(1), 23–26 (2023)</p>
               <div class="acts">
                 <a class="act" href="https://drive.google.com/file/d/1-KOFfbYIjQYM4conYqezdEzEkaIi00-D/view?usp=sharing">PDF</a>
                 <button class="act" type="button" data-toggle="bib-3" aria-expanded="false">BibTeX</button>
@@ -164,11 +175,14 @@
   journal = {International Journal for Electro Computational World Knowledge Interface},
   volume  = {5},
   number  = {1},
+  pages   = {23--26},
+  month   = nov,
   year    = {2023}
 }</pre><button class="act" type="button" data-copy="bib-3-t" data-msg="BibTeX copied">Copy</button></div>
             </div>
+            <span class="pub-thumb"><video muted loop playsinline preload="none" poster="../assets/movies/pub_ndn.jpg" aria-label="Animation: NdN changing from the rock-salt (B1) to the CsCl (B2) structure"><source src="../assets/movies/pub_ndn.mp4" type="video/mp4"></video></span>
           </li>
-          <li class="pub" data-item data-kind="journal" id="garg2023remg">
+          <li class="pub has-thumb" data-item data-kind="journal" id="garg2023remg">
             <span class="badge">Journal</span>
             <div>
               <p class="title"><a href="https://drive.google.com/file/d/1p7ginzsK_NbYWMj68BWuAx1hMZ7dxhE2/view">Ab-initio investigations of structural properties of Re-Mg (Re = Ce, Pr, Nd) alloy</a></p>
@@ -187,6 +201,7 @@
   year    = {2023}
 }</pre><button class="act" type="button" data-copy="bib-4-t" data-msg="BibTeX copied">Copy</button></div>
             </div>
+            <span class="pub-thumb"><video muted loop playsinline preload="none" poster="../assets/movies/pub_remg.jpg" aria-label="Animation: CsCl-type crystal block cycling through CeMg, PrMg and NdMg"><source src="../assets/movies/pub_remg.mp4" type="video/mp4"></video></span>
           </li>
         </ul>
       </div>
@@ -215,6 +230,6 @@
   </div>
 </footer>
 
-<script src="../site.js?v=5"></script>
+<script src="../site.js?v=6"></script>
 </body>
 </html>

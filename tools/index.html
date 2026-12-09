@@ -5,11 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tools · Nikhil Kumar</title>
   <meta name="description" content="Browser-based tools for vibrational spectroscopy, solvation and embedding calculations.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://987nikhil.github.io/tools/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nikhil Kumar">
+  <meta property="og:title" content="Tools · Nikhil Kumar">
+  <meta property="og:description" content="Browser-based tools for vibrational spectroscopy, solvation and embedding calculations.">
+  <meta property="og:url" content="https://987nikhil.github.io/tools/">
+  <meta property="og:image" content="https://987nikhil.github.io/assets/movies/cluster_builder.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=5">
+  <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../style.css?v=6">
   <link rel="stylesheet" href="tool.css">
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -48,6 +56,7 @@
   <figure class="film">
     <div class="film-frame">
       <video muted loop playsinline preload="metadata" poster="../assets/movies/cluster_builder.jpg" aria-label="Animation: a gold icosahedron grows shell by shell from 13 to 309 atoms, pyridine settles on the top vertex, and the particle is split into the four embedding zones">
+        <source src="../assets/movies/cluster_builder-720.mp4" type="video/mp4" media="(max-width: 800px)">
         <source src="../assets/movies/cluster_builder.mp4" type="video/mp4">
       </video>
       <button class="film-toggle" type="button" aria-label="Pause animation"><svg class="i pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="i play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
@@ -104,6 +113,6 @@
     </nav>
   </div>
 </footer>
-<script src="../site.js?v=5"></script>
+<script src="../site.js?v=6"></script>
 </body>
 </html>

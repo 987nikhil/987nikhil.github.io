@@ -12,6 +12,7 @@
   --mono: "IBM Plex Mono", Consolas, monospace;
   --measure: 66ch;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --media-filter: none;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,6 +25,7 @@
     --rule: #2f2c27;
     --gold: #d8ab4f;
     --gold-soft: #3a2f18;
+    --media-filter: brightness(0.84) contrast(1.05);
   }
 }
 
@@ -36,6 +38,7 @@
   --rule: #2f2c27;
   --gold: #d8ab4f;
   --gold-soft: #3a2f18;
+  --media-filter: brightness(0.84) contrast(1.05);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -247,6 +250,17 @@ section { padding: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid var(--rule); 
 .bib { position: relative; margin-top: 0.9rem; }
 .bib pre { margin: 0; font-family: var(--mono); font-size: 0.78rem; line-height: 1.55; color: var(--ink-soft); background: var(--paper-raised); border: 1px solid var(--rule); padding: 1rem 1.1rem; overflow-x: auto; }
 .bib .act { position: absolute; top: 0.5rem; right: 0.5rem; background: var(--paper); }
+/* Publications: square looping thumbnail per paper (plays while on screen, site.js) */
+.pub.has-thumb { grid-template-columns: 6rem minmax(0, 1fr) 8.5rem; }
+.pub-thumb {
+  display: block; width: 8.5rem; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #fff; align-self: start;
+  border: 1px solid var(--rule); box-shadow: 0 1px 0 var(--rule), 0 18px 32px -28px rgba(20, 20, 30, 0.5);
+}
+.pub-thumb video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.export-bib { margin-left: auto; }
+/* 404: one atom gone astray */
+.lost { width: min(15rem, 62vw); aspect-ratio: 1; margin-top: 2.25rem; border-radius: 6px; overflow: hidden; background: #fff; border: 1px solid var(--rule); }
+.lost video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Timeline (talks, CV) ---------- */
 .timeline { list-style: none; margin: 0; padding: 0; }
@@ -293,6 +307,7 @@ section { padding: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid var(--rule); 
   transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
 .reel video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film video, .reel video, .pub-thumb video, .lost video { filter: var(--media-filter); }
 .reels a:hover .reel, .reels a:focus-visible .reel { transform: translateY(-4px); box-shadow: 0 1px 0 var(--rule), 0 30px 48px -32px rgba(20, 20, 30, 0.55); }
 .reels .k { display: block; margin-top: 1rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
 .reels .t { display: block; margin: 0.3rem 0 0.35rem; font-family: var(--serif); font-size: 1.28rem; line-height: 1.25; color: var(--ink); }
@@ -398,7 +413,8 @@ dialog.search::backdrop { background: rgba(20, 19, 18, 0.45); backdrop-filter: b
 @media (max-width: 560px) {
   .timeline li { grid-template-columns: 1fr auto; gap: 0.1rem 1rem; }
   .timeline .what { grid-column: 1 / -1; }
-  .pub { grid-template-columns: 1fr; gap: 0.5rem; }
+  .pub, .pub.has-thumb { grid-template-columns: 1fr; gap: 0.5rem; }
+  .pub-thumb { width: 7rem; order: -1; }
   .news li { grid-template-columns: 1fr; gap: 0.1rem; }
   .skills { grid-template-columns: 1fr; gap: 0.2rem; }
   .skills dd { margin-bottom: 0.75rem; }

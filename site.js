@@ -56,6 +56,16 @@
       copy(src ? src.textContent.trim() : c.dataset.copy, c.dataset.msg || "Copied");
       return;
     }
+    if (e.target.closest("[data-bib-export]")) {
+      var entries = $$(".bib pre").map(function (p) { return p.textContent.trim(); });
+      var blob = new Blob([entries.join("\n\n") + "\n"], { type: "application/x-bibtex" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "nikhil_kumar_publications.bib";
+      body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      toast(entries.length + " BibTeX entries downloaded");
+      return;
+    }
     if (e.target.closest("[data-print]")) window.print();
   });
 
@@ -227,7 +237,7 @@
 
   /* ---- research movies: play only while on screen; pause button (always shown with reduced motion) ---- */
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll(".film video, .reel video").forEach(function (v) {
+  document.querySelectorAll(".film video, .reel video, .pub-thumb video, .lost video").forEach(function (v) {
     var btn = v.parentNode.querySelector(".film-toggle");
     var held = false;                              // paused by the user
     if (reduceMotion && btn) btn.classList.add("shown");
