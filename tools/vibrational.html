@@ -17,8 +17,8 @@
   <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/newsreader-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="../style.css?v=6">
-  <link rel="stylesheet" href="tool.css">
+  <link rel="stylesheet" href="../style.css?v=8">
+  <link rel="stylesheet" href="tool.css?v=7">
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -35,6 +35,7 @@
       <a href="../publications/" data-nav="publications">Publications</a>
       <a href="../talks/" data-nav="talks">Talks</a>
       <a href="../tools/" data-nav="tools">Tools</a>
+      <a href="../notes/" data-nav="notes">Notes</a>
       <a href="../cv/" data-nav="cv">CV</a>
     </nav>
     <div class="head-actions">
@@ -119,7 +120,7 @@
     <div class="stage">
       <div class="plot-wrap" id="plot-wrap">
         <svg id="plot" role="img" aria-label="Vibrational spectra plot"></svg>
-        <div class="empty" id="empty">Add a spectrum, or load the demo, to begin.</div>
+        <div class="empty" id="empty"><div><p>Drop a <code>vibspectrum</code> file or paste a table to begin.</p><button class="btn primary" type="button" id="demo-empty">Try an example: free vs. adsorbed</button></div></div>
         <div class="tip" id="tip"></div>
       </div>
       <div class="plot-actions">
@@ -185,7 +186,7 @@
     </nav>
   </div>
 </footer>
-<script src="../site.js?v=6"></script>
-<script src="vibrational.js"></script>
+<script src="../site.js?v=8"></script>
+<script src="vibrational.js?v=2"></script>
 </body>
 </html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four-zone embedding, step by step · Nikhil Kumar</title>
+  <meta name="description" content="An interactive walk through four-zone density embedding: pyridine on an Au923 nanoparticle, split zone by zone into the part that needs quantum mechanics and the part that does not.">
+  <link rel="canonical" href="https://987nikhil.github.io/research/four-zones.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Nikhil Kumar">
+  <meta property="og:title" content="Four-zone embedding, step by step">
+  <meta property="og:description" content="Pyridine on an Au923 nanoparticle, split zone by zone into the part that needs quantum mechanics and the part that does not.">
+  <meta property="og:url" content="https://987nikhil.github.io/research/four-zones.html">
+  <meta property="og:image" content="https://987nikhil.github.io/assets/movies/four_zones_au923.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../style.css?v=8">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body data-page="research" data-root="../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../">Nikhil <b>Kumar</b></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../" data-nav="about">About</a>
+      <a href="../research/" data-nav="research">Research</a>
+      <a href="../publications/" data-nav="publications">Publications</a>
+      <a href="../talks/" data-nav="talks">Talks</a>
+      <a href="../tools/" data-nav="tools">Tools</a>
+      <a href="../notes/" data-nav="notes">Notes</a>
+      <a href="../cv/" data-nav="cv">CV</a>
+    </nav>
+    <div class="head-actions">
+      <button class="search-btn" type="button" id="search-btn" aria-label="Search this site (Ctrl K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span><kbd>Ctrl K</kbd></span></button>
+      <button class="theme-btn" type="button" id="theme-btn" aria-label="Toggle colour theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <div class="page-head">
+    <p class="eyebrow"><a href="./#gold">Research</a> · Explainer</p>
+    <h1>Four zones, step by step</h1>
+    <p class="lede">A pyridine molecule on a gold nanoparticle of 923 atoms. Scroll to take the particle apart into the few atoms that need quantum mechanics and the many that do not.</p>
+  </div>
+
+  <div class="explainer" id="explainer">
+    <div class="ex-stage">
+      <div class="ex-sticky">
+        <div class="ex-frame" aria-hidden="true">
+          <canvas class="viewer-canvas ex-canvas"></canvas>
+          <img class="ex-fallback" src="../assets/movies/four_zones_au923.jpg" alt="" width="1920" height="1080" loading="lazy">
+        </div>
+        <p class="ex-count" aria-live="polite">
+          <span class="k">Electrons treated explicitly</span>
+          <span class="v" id="ex-count">17 579</span>
+          <span class="s" id="ex-sub">if every atom is quantum</span>
+        </p>
+      </div>
+    </div>
+
+    <ol class="ex-steps">
+      <li class="ex-step" data-step="0">
+        <span class="n">01</span>
+        <h2>A molecule on a real particle</h2>
+        <p>Experiments that enhance the Raman signal of a molecule with gold use particles of hundreds to thousands of atoms. Here: pyridine, bound through its nitrogen to a vertex of an Au<sub>923</sub> Mackay icosahedron.</p>
+        <p>With 19 valence electrons per gold atom, a full DFT calculation of this system handles 923 × 19 + 42 = <strong>17 579 electrons</strong>. That is out of reach for the vibrational and Raman calculations this work is about.</p>
+      </li>
+      <li class="ex-step" data-step="1">
+        <span class="n">02</span>
+        <h2>Zone 1 · the molecule</h2>
+        <p>The molecule is the object of interest. It keeps all of its 42 electrons and a full quantum-mechanical description; everything it does spectroscopically is computed for it.</p>
+      </li>
+      <li class="ex-step" data-step="2">
+        <span class="n">03</span>
+        <h2>Zone 2 · the contact</h2>
+        <p>The 7 gold atoms nearest to the nitrogen form the bond to the molecule. They decide the vibrational shifts and the chemical part of the Raman enhancement, so they get the same treatment as the molecule: <strong>19 valence electrons each</strong>, 133 in total.</p>
+      </li>
+      <li class="ex-step" data-step="3">
+        <span class="n">04</span>
+        <h2>Zone 3 · a one-electron buffer</h2>
+        <p>The next 16 gold atoms keep <strong>one electron each</strong>. They let the electron density at the contact relax into a metallic surrounding instead of ending at a hard edge, for very little cost.</p>
+      </li>
+      <li class="ex-step" data-step="4">
+        <span class="n">05</span>
+        <h2>Zone 4 · frozen, but not inert</h2>
+        <p>The remaining 900 gold atoms carry no explicit electrons. They are a frozen density with a polarizable PCDEM response: a field or the molecule's own charge still pushes their charge around, as in the full calculation. A Pauli and exchange–correlation term (KXC) drives that response.</p>
+        <p class="note">Why the response matters is shown on the <a href="./#gold">research page</a>: in full DFT a field along the N–Au axis moves charge through the whole particle.</p>
+      </li>
+      <li class="ex-step" data-step="5">
+        <span class="n">06</span>
+        <h2>What is left</h2>
+        <p>Quantum mechanics is now needed only for the molecule, the contact and the buffer: 42 + 133 + 16 = <strong>191 electrons</strong>, about 1 % of the full count, while the 900 outer atoms still respond.</p>
+        <p>Whether this is accurate enough is the research question. The model is benchmarked against full DFT on Au<sub>55</sub> and Au<sub>147</sub>, where both can be run. Starting geometries in this zone order come from the <a href="../tools/cluster.html">gold cluster builder</a>.</p>
+      </li>
+    </ol>
+  </div>
+
+  <p class="ex-back"><a class="more-link" href="./#gold">← Back to the research overview</a></p>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="name">Nikhil Kumar</p>
+      <p>Otto Schott Institute of Materials Research, Friedrich Schiller University Jena</p>
+      <p>© 2026 · Plain HTML, no trackers or cookies · Press <kbd>Ctrl K</kbd> to search</p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="mailto:nikhil.kumar@uni-jena.de">Email</a>
+      <a href="https://scholar.google.com/citations?user=_dvU0iQAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://orcid.org/0000-0002-6940-8878">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Nikhil-Kumar-223/publications">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/nikhil-kumar-008122198/">LinkedIn</a>
+      <a href="https://github.com/987nikhil">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js?v=8"></script>
+<script src="../assets/viewer.js?v=3"></script>
+<script src="../assets/research3d.js?v=3"></script>
+<script src="../assets/explainer.js?v=3"></script>
+</body>
+</html>

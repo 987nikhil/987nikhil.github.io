@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the molecule movies on this site are made · Nikhil Kumar</title>
+  <meta name="description" content="A small numpy sphere renderer, a frame function per movie, and the encoding choices that keep the films sharp and light.">
+  <link rel="canonical" href="https://987nikhil.github.io/notes/molecule-movies.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Nikhil Kumar">
+  <meta property="og:title" content="How the molecule movies on this site are made">
+  <meta property="og:description" content="A small numpy sphere renderer, a frame function per movie, and the encoding choices that keep the films sharp and light.">
+  <meta property="og:url" content="https://987nikhil.github.io/notes/molecule-movies.html">
+  <meta property="og:image" content="https://987nikhil.github.io/assets/movies/four_zones_au923.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../style.css?v=8">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body data-page="notes" data-root="../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../">Nikhil <b>Kumar</b></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../" data-nav="about">About</a>
+      <a href="../research/" data-nav="research">Research</a>
+      <a href="../publications/" data-nav="publications">Publications</a>
+      <a href="../talks/" data-nav="talks">Talks</a>
+      <a href="../tools/" data-nav="tools">Tools</a>
+      <a href="../notes/" data-nav="notes">Notes</a>
+      <a href="../cv/" data-nav="cv">CV</a>
+    </nav>
+    <div class="head-actions">
+      <button class="search-btn" type="button" id="search-btn" aria-label="Search this site (Ctrl K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span><kbd>Ctrl K</kbd></span></button>
+      <button class="theme-btn" type="button" id="theme-btn" aria-label="Toggle colour theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <article class="note">
+    <div class="page-head">
+      <p class="eyebrow"><a href="./">Notes</a> · <time datetime="2026-12-09">9 Dec 2026</time></p>
+      <h1>How the molecule movies on this site are made</h1>
+      <p class="lede">A small numpy sphere renderer, a frame function per movie, and the encoding choices that keep the films sharp and light.</p>
+    </div>
+    <div class="note-body">
+
+<p>Every film on this site, from the solvent box on the home page to the gold cluster on the Tools page, is rendered by a few hundred lines of Python built on numpy, with no molecular-graphics package involved. The trick that makes it practical is that a movie is just a function of time.</p>
+
+<h2>A movie is <code>frame(t)</code></h2>
+<p>Each movie is a module with five names: the output file, a frame folder, the duration, the frame rate, and a function <code>frame(t)</code> that returns an image for time <em>t</em> in seconds. A driver script calls it for every frame in parallel and hands the frames to ffmpeg. Camera paths, fades, captions and colour changes are ordinary arithmetic on <em>t</em>, usually through a smooth step so that nothing starts or stops abruptly.</p>
+<pre><code>def frame(t):
+    V = rot([0, 1, 0], 2 * pi * t / DUR) @ CAM0      # one full turn per loop
+    P = (X - centre) @ V.T                             # atoms in the camera frame
+    return render(P, radii, colours, W, H, scale=22.0)</code></pre>
+<p>Because the loops on the home page close on themselves (one full turn, or a whole number of oscillations per loop), they repeat without a visible seam.</p>
+
+<h2>The renderer</h2>
+<p>The camera is orthographic, which keeps sizes comparable across a particle and suits the flat look of a figure. Every atom is a sphere drawn into a depth buffer at twice the final resolution and then downsampled, which gives clean edges without any polygon mesh. Shading uses a key light from the upper left, a weaker fill light, a small Blinn–Phong highlight and a slight darkening at the silhouette.</p>
+<p>The step that makes the pictures read as solid objects is a cheap ambient occlusion: the depth buffer is blurred, and wherever a pixel lies behind its blurred surroundings it is darkened. Atoms packed into a gold facet then shade each other the way they would in a ray tracer, at a fraction of the cost. Bonds are chains of small spheres, which keeps the whole renderer to one primitive.</p>
+<p>The data are the data of the calculations: TURBOMOLE coordinates, the zone partition of the embedding input, COSMO segment charges, induced charges from linear response. Only the camera and the timing are invented.</p>
+
+<h2>Getting it onto a web page</h2>
+<p>The master files are encoded with H.264 at a quality where artefacts disappear on a white background (<code>-crf 26–28</code>, <code>-preset slow</code>, <code>+faststart</code> so playback starts before the download finishes). The wide films come with a 720p copy that phones pick through a <code>&lt;source media="(max-width: 800px)"&gt;</code> element.</p>
+<p>I also tried AV1. For these frames, large flat background and sharp spheres, it gave larger files at lower measured quality (SSIM 0.966 against 0.991 at the settings I tried), so the site stays with H.264, which every browser decodes in hardware.</p>
+<p>On the page, the videos are muted loops that play only while they are on screen (an <code>IntersectionObserver</code>), have a pause button, and stay still for visitors who ask their system for reduced motion. In the dark theme the home-page loops switch to versions rendered on the page's own dark colour instead of a dimmed white box.</p>
+
+    </div>
+    <p class="ex-back"><a class="more-link" href="./">← All notes</a></p>
+  </article>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="name">Nikhil Kumar</p>
+      <p>Otto Schott Institute of Materials Research, Friedrich Schiller University Jena</p>
+      <p>© 2026 · Plain HTML, no trackers or cookies · Press <kbd>Ctrl K</kbd> to search</p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="mailto:nikhil.kumar@uni-jena.de">Email</a>
+      <a href="https://scholar.google.com/citations?user=_dvU0iQAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://orcid.org/0000-0002-6940-8878">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Nikhil-Kumar-223/publications">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/nikhil-kumar-008122198/">LinkedIn</a>
+      <a href="https://github.com/987nikhil">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js?v=8"></script>
+</body>
+</html>

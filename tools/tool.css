@@ -72,6 +72,8 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 50%; }
   position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
   font-size: 0.95rem; color: var(--ink-faint); padding: 2rem; pointer-events: none;
 }
+.empty p { margin: 0 auto 1rem; }
+.empty .btn { pointer-events: auto; }
 .tip {
   position: absolute; pointer-events: none; background: var(--ink); color: var(--paper);
   font-size: 0.78rem; line-height: 1.45; padding: 0.45rem 0.6rem; border-radius: 3px;

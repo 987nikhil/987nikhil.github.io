@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forschung · Nikhil Kumar</title>
+  <meta name="description" content="Lösungsmitteleinbettung für TDDFT-Absorptionsspektren und Vier-Zonen-Dichteeinbettung von Molekülen auf Goldnanopartikeln.">
+  <link rel="canonical" href="https://987nikhil.github.io/de/research/">
+  <link rel="alternate" hreflang="en" href="https://987nikhil.github.io/research/">
+  <link rel="alternate" hreflang="de" href="https://987nikhil.github.io/de/research/">
+  <link rel="alternate" hreflang="x-default" href="https://987nikhil.github.io/research/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Nikhil Kumar">
+  <meta property="og:title" content="Forschung · Nikhil Kumar">
+  <meta property="og:description" content="Lösungsmitteleinbettung für TDDFT-Absorptionsspektren und Vier-Zonen-Dichteeinbettung von Molekülen auf Goldnanopartikeln.">
+  <meta property="og:url" content="https://987nikhil.github.io/de/research/">
+  <meta property="og:image" content="https://987nikhil.github.io/assets/movies/four_zones_au923.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/ibm-plex-sans-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/newsreader-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../../style.css?v=8">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body data-page="research" data-root="../../">
+
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../">Nikhil <b>Kumar</b></a>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation">
+      <a href="../" data-nav="about">Über mich</a>
+      <a href="./" data-nav="research">Forschung</a>
+      <a href="../../publications/" data-nav="publications">Publikationen</a>
+      <a href="../../talks/" data-nav="talks">Vorträge</a>
+      <a href="../../tools/" data-nav="tools">Tools</a>
+      <a href="../../notes/" data-nav="notes">Notizen</a>
+      <a href="../cv/" data-nav="cv">Lebenslauf</a>
+    </nav>
+    <div class="head-actions">
+      <a class="lang-link" href="../../research/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <button class="search-btn" type="button" id="search-btn" aria-label="Website durchsuchen (Strg K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span><kbd>Strg K</kbd></span></button>
+      <button class="theme-btn" type="button" id="theme-btn" aria-label="Farbschema wechseln"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <div class="page-head">
+    <p class="eyebrow">Forschung</p>
+    <h1>Moleküle in realer Umgebung</h1>
+    <p class="lede">Die Fragen, an denen ich arbeite, die Methoden, die ich dafür entwickle, und der Stand der einzelnen Projekte.</p>
+  </div>
+
+  <div class="prose" style="margin-bottom:clamp(2rem,5vw,3.5rem)">
+    <p>Spektroskopie sieht fast nie ein isoliertes Molekül. Das Molekül befindet sich in einem Lösungsmittel, auf einer Metalloberfläche oder zwischen zwei Nanopartikeln, und seine Umgebung verschiebt seine Absorptionsbanden, verändert seine Schwingungsfrequenzen und verstärkt auf Metallen sein Raman-Signal um Größenordnungen. All das aus ersten Prinzipien zu berechnen heißt, Molekül und Umgebung gemeinsam zu behandeln, und für ein realistisches System übersteigt das bei Weitem, was eine vollständig quantenmechanische Rechnung leisten kann.</p>
+    <p>Einbettungsmethoden bieten einen Ausweg. Der Teil des Systems, der das Ergebnis bestimmt, wird vollständig quantenmechanisch behandelt; der Rest wird günstiger beschrieben, aber weiterhin über seine Elektronendichte statt über ein angepasstes Kraftfeld. In meiner Arbeit entwickle ich solche Modelle in TURBOMOLE und prüfe ehrlich, wo sie tragen und wo sie versagen.</p>
+  </div>
+
+  <section id="solvation">
+    <span class="tag">Moleküle in Lösung · TDDFT</span>
+    <h2>Wann bestimmt das lokale Lösungsmittel das Spektrum?</h2>
+    <figure class="film" data-3d="solvent">
+      <div class="film-frame">
+        <video muted loop playsinline preload="metadata" poster="../../assets/movies/solvent_models_aniline.jpg" aria-label="Animation: Anilin in Wasser, links beschrieben durch eine COSMO-Kontinuumskavität, rechts durch eine periodische Box mit 50 expliziten Wassermolekülen">
+          <source src="../../assets/movies/solvent_models_aniline-720.mp4" type="video/mp4" media="(max-width: 800px)">
+          <source src="../../assets/movies/solvent_models_aniline.mp4" type="video/mp4">
+        </video>
+        <button class="film-toggle" type="button" aria-label="Animation anhalten"><svg class="i pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="i play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+      </div>
+      <figcaption>Anilin in Wasser, auf zwei Arten. Links: die COSMO-Kavität, jeder Punkt ein Oberflächensegment, eingefärbt nach seiner Abschirmladung (CAM-B3LYP/def2-TZVP, ε = 80,1). Rechts: eine Momentaufnahme der periodischen Box mit 50 expliziten Wassermolekülen für die Frozen-Density-Einbettung; Wasserstoffbrücken zur Aminogruppe sind gestrichelt. Der Lichtimpuls am Ende ist eine Illustration, keine berechneten Daten.</figcaption>
+    </figure>
+    <div class="theme-sec">
+      <div>
+        <p>Die meisten Rechnungen zu Absorptionsspektren in Lösung beschreiben das Lösungsmittel als dielektrisches Kontinuum. Das ist günstig und oft ausreichend, erfasst aber weder Wasserstoffbrücken noch eine bestimmte Ausrichtung der Lösungsmittelmoleküle um den Chromophor oder eine ungleichmäßige Zusammensetzung eines Lösungsmittelgemischs in der Nähe des gelösten Moleküls.</p>
+        <p>Ich vergleiche zwei Beschreibungsebenen an denselben Systemen: Linear-Response-TDDFT mit dem COSMO-Kontinuumsmodell und Echtzeit-TDDFT mit atomistischer periodischer Frozen-Density-Einbettung, bei der das Lösungsmittel eine periodische Box realer Moleküle ist, dargestellt durch ihre Dichten. Der Benchmark umfasst Absorptionsspektren und solvatochrome Verschiebungen von 13 Kombinationen aus Chromophor und Lösungsmittel, einschließlich binärer Lösungsmittelgemische.</p>
+      </div>
+      <div>
+        <ol class="questions">
+          <li>Für welche Chromophore und Lösungsmittel reicht ein Kontinuumsmodell, und wann ändern explizite Lösungsmittelmoleküle das Ergebnis?</li>
+          <li>Wie stark beeinflussen spezifische Wechselwirkungen wie Wasserstoffbrücken die solvatochrome Verschiebung?</li>
+          <li>Wie sollte ein binäres Lösungsmittelgemisch dargestellt werden, wenn die Zusammensetzung um das gelöste Molekül von der im Volumen abweicht?</li>
+        </ol>
+        <p class="status">Stand: Manuskript für das Journal of Chemical Theory and Computation in Vorbereitung, mit Pulkit Joshi, Manas Sharma und Marek Sierka. Als Poster auf der <a href="../../talks/">DFT 2026</a> vorgestellt.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gold">
+    <span class="tag">Moleküle auf Gold · Dichteeinbettung</span>
+    <h2>Vier-Zonen-Dichteeinbettung von Molekül-Gold-Kontakten</h2>
+    <figure class="film" data-3d="gold">
+      <div class="film-frame">
+        <video muted loop playsinline preload="metadata" poster="../../assets/movies/four_zones_au923.jpg" aria-label="Animation: Pyridin auf einem Au923-Nanopartikel; die vier Einbettungszonen leuchten nacheinander auf, dann fährt die Kamera an den Kontakt heran">
+          <source src="../../assets/movies/four_zones_au923-720.mp4" type="video/mp4" media="(max-width: 800px)">
+          <source src="../../assets/movies/four_zones_au923.mp4" type="video/mp4">
+        </video>
+        <button class="film-toggle" type="button" aria-label="Animation anhalten"><svg class="i pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="i play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+      </div>
+      <figcaption>Pyridin auf Au<sub>923</sub>, aufgeteilt in vier Zonen: das Molekül; 7 Goldatome am Kontakt mit je 19 Elektronen; eine Pufferschicht aus 16 Goldatomen mit je einem Elektron; und 900 Goldatome als eingefrorene Dichte mit PCDEM-KXC-Antwort. Nur das Gold am Kontakt wird quantenmechanisch behandelt.</figcaption>
+    </figure>
+    <div class="theme-sec">
+      <div>
+        <p>Oberflächenverstärkte Raman-Spektroskopie und plasmonische Picokavitäten untersuchen Moleküle auf Goldnanopartikeln aus Hunderten oder Tausenden von Atomen. Das Molekül und die wenigen Goldatome, an die es bindet, bestimmen die Schwingungsverschiebungen und den chemischen Anteil der Verstärkung; der Rest des Partikels schirmt vor allem ab und wird polarisiert. Eine Rechnung sollte ihren Aufwand entsprechend verteilen.</p>
+        <p>Dafür habe ich das QM/PCDEM-Einbettungsmodell im RIPER-Modul von TURBOMOLE (Fortran) erweitert. Ein Pauli- und Austausch-Korrelations-Term steuert nun die Antwort des Goldes, und das Partikel wird in vier Zonen aufgeteilt: das Molekül mit allen seinen Elektronen; die Goldatome am Kontakt mit je 19 Valenzelektronen; eine Schale weiterer Goldatome mit je einem Elektron; und der Rest des Partikels als eingefrorene Dichte mit polarisierbarer Antwort. Das Modell wird an voller DFT gemessen, für Schwingungsverschiebungen und statische Raman-Antworten zweiatomiger Moleküle sowie von Pyridin und Bipyridin auf Au<sub>55</sub> und Au<sub>147</sub>.</p>
+      </div>
+      <div>
+        <ol class="questions">
+          <li>Wie klein darf die Quantenregion sein, bevor die Schwingungsverschiebungen am Kontakt falsch werden?</li>
+          <li>Was trägt die Antwort des restlichen Partikels zur statischen Raman-Antwort bei?</li>
+          <li>Lässt sich dieselbe Aufteilung auf Partikel und Kontakte übertragen, die für eine volle DFT-Rechnung zu groß sind?</li>
+        </ol>
+        <p class="ex-link"><a class="more-link" href="../../research/four-zones.html">Das Partikel Zone für Zone zerlegen (auf Englisch) →</a></p>
+        <p class="status">Stand: Manuskript in Vorbereitung. Startgeometrien für dieses Schema lassen sich mit dem <a href="../../tools/cluster.html">Gold-Cluster-Builder</a> erzeugen, der die nach Zonen geordnete Eingabe direkt schreibt. Teil des <a href="https://www.noa.uni-jena.de/">SFB 1375 NOA</a>, Projekt A4.</p>
+      </div>
+    </div>
+    <figure class="film">
+      <div class="film-frame">
+        <video muted loop playsinline preload="metadata" poster="../../assets/movies/field_response_au55.jpg" aria-label="Animation: ein oszillierendes elektrisches Feld entlang der Stickstoff-Gold-Achse von Pyridin auf Au55, jedes Goldatom eingefärbt nach seiner induzierten Ladung">
+          <source src="../../assets/movies/field_response_au55-720.mp4" type="video/mp4" media="(max-width: 800px)">
+          <source src="../../assets/movies/field_response_au55.mp4" type="video/mp4">
+        </video>
+        <button class="film-toggle" type="button" aria-label="Animation anhalten"><svg class="i pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="i play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+      </div>
+      <figcaption>Warum das äußere Gold nicht einfach wegfallen kann: In einer vollen DFT-Rechnung von Pyridin auf Au<sub>55</sub> (PBE) verschiebt ein Feld entlang der N–Au-Achse Ladung durch das ganze Partikel, nicht nur am Kontakt. Jedes Goldatom ist nach seiner induzierten Löwdin-Ladung in linearer Antwort eingefärbt.</figcaption>
+    </figure>
+  </section>
+
+  <section id="earlier">
+    <div class="theme-sec">
+      <div>
+        <span class="tag">Vor Jena · Festkörper-DFT</span>
+        <h2>Intermetallische Verbindungen unter Druck</h2>
+        <p>Während meines Masterstudiums und als Summer Fellow am Bhabha Atomic Research Centre habe ich mit Ebene-Wellen- und Full-Potential-DFT (WIEN2k, Quantum ESPRESSO) die strukturellen, elektronischen, magnetischen und Hochdruckeigenschaften von Verbindungen der Seltenen Erden und des Goldes untersucht: SmMg, GdMg, YbMg, NdN, AuAl<sub>2</sub>, AuGa<sub>2</sub> und AuIn<sub>2</sub>. Die Ergebnisse stehen in vier <a href="../../publications/">Publikationen</a> und einer Reihe von Konferenzvorträgen.</p>
+        <p>In Jena habe ich außerdem in einem Industrieprojekt einen periodischen Basissatz für amorphes Indium-Gallium-Zink-Oxid (IGZO) entwickelt, und ich unterstütze eine experimentelle Kooperation zu einer TiAlB-MAB-Phase mit DFT-Rechnungen.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="name">Nikhil Kumar</p>
+      <p>Otto-Schott-Institut für Materialforschung, Friedrich-Schiller-Universität Jena</p>
+      <p>© 2026 · Reines HTML, ohne Tracker und Cookies · Suche mit <kbd>Strg K</kbd></p>
+    </div>
+    <nav aria-label="Profile">
+      <a href="mailto:nikhil.kumar@uni-jena.de">E-Mail</a>
+      <a href="https://scholar.google.com/citations?user=_dvU0iQAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://orcid.org/0000-0002-6940-8878">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Nikhil-Kumar-223/publications">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/nikhil-kumar-008122198/">LinkedIn</a>
+      <a href="https://github.com/987nikhil">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../../site.js?v=8"></script>
+<script src="../../assets/viewer.js?v=3"></script>
+<script src="../../assets/research3d.js?v=3"></script>
+</body>
+</html>

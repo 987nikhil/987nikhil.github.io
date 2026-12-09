@@ -12,6 +12,30 @@
     var dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark";
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    themeMedia();
+  }
+  function isDark() {
+    var r = document.documentElement;
+    return r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  /* videos with data-dark="<stem>" have a version rendered on the dark page colour (<stem>.mp4 / .jpg) */
+  function themeMedia() {
+    var dark = isDark();
+    $$("video[data-dark]").forEach(function (v) {
+      var s = v.querySelector("source");
+      if (!v.dataset.light) v.dataset.light = s.getAttribute("src").replace(/\.mp4$/, "");
+      var stem = dark ? v.dataset.dark : v.dataset.light;
+      v.classList.toggle("is-dark-variant", dark);
+      if (s.getAttribute("src") === stem + ".mp4") return;
+      var playing = !v.paused;
+      s.setAttribute("src", stem + ".mp4"); v.poster = stem + ".jpg"; v.load();
+      if (playing) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  }
+  themeMedia();
+  if (window.matchMedia) {
+    var mq = matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", themeMedia);
   }
   var tb = $("#theme-btn");
   if (tb) tb.addEventListener("click", toggleTheme);
@@ -69,6 +93,35 @@
     if (e.target.closest("[data-print]")) window.print();
   });
 
+  /* ---- talk videos: a "Watch here" button per YouTube link; nothing loads from YouTube until it is clicked,
+         and then only from the no-cookie domain ---- */
+  $$("[data-item] a[href*='youtu']").forEach(function (a) {
+    var m = a.href.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/);
+    if (!m) return;
+    var id = m[1], item = a.closest("[data-item]");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "watch";
+    b.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Watch here';
+    b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", function () {
+      var box = item.querySelector(".yt");
+      if (box) { box.remove(); b.setAttribute("aria-expanded", "false"); b.lastChild.textContent = "Watch here"; return; }
+      box = document.createElement("div"); box.className = "yt";
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+      f.title = (item.querySelector("strong") || a).textContent.trim() + " (video)";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      box.appendChild(f);
+      var note = document.createElement("p"); note.className = "yt-note";
+      note.innerHTML = 'Played from youtube-nocookie.com. <a href="' + a.href + '">Open on YouTube</a>';
+      box.appendChild(note);
+      item.appendChild(box);
+      b.setAttribute("aria-expanded", "true"); b.lastChild.textContent = "Close video";
+    });
+    (item.querySelector(".what") || item).appendChild(b);
+  });
+
   /* ---- list filters (publications, talks) ---- */
   $$("[data-filter]").forEach(function (box) {
     var list = document.getElementById(box.dataset.filter);
@@ -100,7 +153,7 @@
   });
 
   /* ---- search palette ---- */
-  var PAGES = ["", "research/", "publications/", "talks/", "cv/", "tools/", "tools/cluster.html", "tools/vibrational.html"];
+  var PAGES = ["", "research/", "research/four-zones.html", "publications/", "talks/", "cv/", "tools/", "tools/cluster.html", "tools/vibrational.html", "notes/", "notes/molecule-movies.html", "notes/webgl-spheres.html"];
   var ACTIONS = [
     { t: "Copy email address", d: "nikhil.kumar@uni-jena.de", run: function () { copy("nikhil.kumar@uni-jena.de", "Email copied"); } },
     { t: "Switch light / dark theme", d: "Theme", run: toggleTheme },
@@ -244,9 +297,10 @@
     function sync() {
       if (!btn) return;
       btn.dataset.state = v.paused ? "paused" : "playing";
-      btn.setAttribute("aria-label", v.paused ? "Play animation" : "Pause animation");
+      var de = document.documentElement.lang === "de";
+      btn.setAttribute("aria-label", v.paused ? (de ? "Animation abspielen" : "Play animation") : (de ? "Animation anhalten" : "Pause animation"));
     }
-    function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function play() { if (v.closest(".is-3d")) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     v.addEventListener("play", sync); v.addEventListener("pause", sync); sync();
     if (btn) btn.addEventListener("click", function () {
       if (v.paused) { held = false; play(); } else { held = true; v.pause(); }

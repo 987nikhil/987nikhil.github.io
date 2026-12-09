@@ -6,6 +6,9 @@
   <title>Research · Nikhil Kumar</title>
   <meta name="description" content="Solvent embedding for TDDFT absorption spectra and four-zone density embedding of molecules on gold nanoparticles.">
   <link rel="canonical" href="https://987nikhil.github.io/research/">
+  <link rel="alternate" hreflang="en" href="https://987nikhil.github.io/research/">
+  <link rel="alternate" hreflang="de" href="https://987nikhil.github.io/de/research/">
+  <link rel="alternate" hreflang="x-default" href="https://987nikhil.github.io/research/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nikhil Kumar">
   <meta property="og:title" content="Research · Nikhil Kumar">
@@ -17,7 +20,7 @@
   <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/newsreader-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="../style.css?v=8">
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -34,9 +37,11 @@
       <a href="../publications/" data-nav="publications">Publications</a>
       <a href="../talks/" data-nav="talks">Talks</a>
       <a href="../tools/" data-nav="tools">Tools</a>
+      <a href="../notes/" data-nav="notes">Notes</a>
       <a href="../cv/" data-nav="cv">CV</a>
     </nav>
     <div class="head-actions">
+      <a class="lang-link" href="../de/research/" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a>
       <button class="search-btn" type="button" id="search-btn" aria-label="Search this site (Ctrl K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span><kbd>Ctrl K</kbd></span></button>
       <button class="theme-btn" type="button" id="theme-btn" aria-label="Toggle colour theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
       <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -60,7 +65,7 @@
   <section id="solvation">
     <span class="tag">Molecules in solution · TDDFT</span>
     <h2>When does the local solvent control the spectrum?</h2>
-    <figure class="film">
+    <figure class="film" data-3d="solvent">
       <div class="film-frame">
         <video muted loop playsinline preload="metadata" poster="../assets/movies/solvent_models_aniline.jpg" aria-label="Animation: aniline in water described by a COSMO continuum cavity on the left and by a periodic box of 50 explicit water molecules on the right">
           <source src="../assets/movies/solvent_models_aniline-720.mp4" type="video/mp4" media="(max-width: 800px)">
@@ -89,7 +94,7 @@
   <section id="gold">
     <span class="tag">Molecules on gold · density embedding</span>
     <h2>Four-zone density embedding of molecule–gold contacts</h2>
-    <figure class="film">
+    <figure class="film" data-3d="gold">
       <div class="film-frame">
         <video muted loop playsinline preload="metadata" poster="../assets/movies/four_zones_au923.jpg" aria-label="Animation: pyridine on an Au923 nanoparticle; the four embedding zones light up in turn, then the camera moves in to the contact">
           <source src="../assets/movies/four_zones_au923-720.mp4" type="video/mp4" media="(max-width: 800px)">
@@ -110,6 +115,7 @@
           <li>What does the response of the rest of the particle add to the static Raman response?</li>
           <li>Can the same partition be carried to particles and junctions too large for a full DFT calculation?</li>
         </ol>
+        <p class="ex-link"><a class="more-link" href="four-zones.html">Take the particle apart, zone by zone →</a></p>
         <p class="status">Status: manuscript in preparation. Starting geometries for this scheme can be built with the <a href="../tools/cluster.html">gold cluster builder</a>, which writes the zone-ordered input directly. Part of <a href="https://www.noa.uni-jena.de/">CRC 1375 NOA</a>, project A4.</p>
       </div>
     </div>
@@ -156,6 +162,8 @@
   </div>
 </footer>
 
-<script src="../site.js?v=6"></script>
+<script src="../site.js?v=8"></script>
+<script src="../assets/viewer.js?v=3"></script>
+<script src="../assets/research3d.js?v=3"></script>
 </body>
 </html>

@@ -1,0 +1,36 @@
+# Once a week, compare the public ORCID record with publications/index.html and open (or update) an issue
+# listing works that are on ORCID but not on the site. Nothing on the site is changed automatically.
+name: ORCID check
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"        # Mondays 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare ORCID with the publications page
+        run: python .github/scripts/orcid_check.py missing.md
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="New works on ORCID that are not on the website"
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ ! -s missing.md ]; then
+            echo "Publications page is up to date."
+            if [ -n "$number" ]; then gh issue close "$number" --comment "All ORCID works are on the site now."; fi
+            exit 0
+          fi
+          { echo "These works are on [ORCID](https://orcid.org/0000-0002-6940-8878) but not on publications/index.html:"; echo; cat missing.md; echo; echo "_Checked by the ORCID check workflow._"; } > body.md
+          if [ -n "$number" ]; then gh issue edit "$number" --body-file body.md; else gh issue create --title "$title" --body-file body.md; fi

@@ -6,6 +6,9 @@
   <title>Nikhil Kumar · Computational Physics, FSU Jena</title>
   <meta name="description" content="Nikhil Kumar, PhD candidate in physics at Friedrich Schiller University Jena. Quantum-embedding methods for molecules in solvents and on gold nanoparticles.">
   <link rel="canonical" href="https://987nikhil.github.io/">
+  <link rel="alternate" hreflang="en" href="https://987nikhil.github.io/">
+  <link rel="alternate" hreflang="de" href="https://987nikhil.github.io/de/">
+  <link rel="alternate" hreflang="x-default" href="https://987nikhil.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nikhil Kumar">
   <meta property="og:title" content="Nikhil Kumar · Computational Physics, FSU Jena">
@@ -17,7 +20,7 @@
   <link rel="preload" href="assets/fonts/ibm-plex-sans-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=8">
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -57,9 +60,11 @@
       <a href="publications/" data-nav="publications">Publications</a>
       <a href="talks/" data-nav="talks">Talks</a>
       <a href="tools/" data-nav="tools">Tools</a>
+      <a href="notes/" data-nav="notes">Notes</a>
       <a href="cv/" data-nav="cv">CV</a>
     </nav>
     <div class="head-actions">
+      <a class="lang-link" href="de/" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a>
       <button class="search-btn" type="button" id="search-btn" aria-label="Search this site (Ctrl K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span><kbd>Ctrl K</kbd></span></button>
       <button class="theme-btn" type="button" id="theme-btn" aria-label="Toggle colour theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
       <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -96,19 +101,19 @@
     <div class="split-head"><h2 id="motion-h">Research in motion</h2><a class="more-link" href="research/">The research in detail →</a></div>
     <ul class="reels">
       <li><a href="research/#solvation">
-        <span class="reel"><video muted loop playsinline preload="metadata" poster="assets/movies/home_loop_solvent.jpg" aria-hidden="true"><source src="assets/movies/home_loop_solvent.mp4" type="video/mp4"></video></span>
+        <span class="reel"><video muted loop playsinline preload="metadata" poster="assets/movies/home_loop_solvent.jpg" data-dark="assets/movies/home_loop_solvent-dark" aria-hidden="true"><source src="assets/movies/home_loop_solvent.mp4" type="video/mp4"></video></span>
         <span class="k">Molecules in solution</span>
         <span class="t">Aniline among 50 water molecules</span>
         <span class="d">A snapshot of the periodic box used for frozen-density embedding. Hydrogen bonds to the amino group are dashed.</span>
       </a></li>
       <li><a href="research/#gold">
-        <span class="reel"><video muted loop playsinline preload="metadata" poster="assets/movies/home_loop_fourzone.jpg" aria-hidden="true"><source src="assets/movies/home_loop_fourzone.mp4" type="video/mp4"></video></span>
+        <span class="reel"><video muted loop playsinline preload="metadata" poster="assets/movies/home_loop_fourzone.jpg" data-dark="assets/movies/home_loop_fourzone-dark" aria-hidden="true"><source src="assets/movies/home_loop_fourzone.mp4" type="video/mp4"></video></span>
         <span class="k">Molecules on gold</span>
         <span class="t">Four zones on Au<sub>923</sub></span>
         <span class="d">Pyridine and the 23 gold atoms at the contact are quantum-mechanical; the other 900 are a frozen density that still responds.</span>
       </a></li>
       <li><a href="research/#gold">
-        <span class="reel"><video muted loop playsinline preload="metadata" poster="assets/movies/home_loop_field.jpg" aria-hidden="true"><source src="assets/movies/home_loop_field.mp4" type="video/mp4"></video></span>
+        <span class="reel"><video muted loop playsinline preload="metadata" poster="assets/movies/home_loop_field.jpg" data-dark="assets/movies/home_loop_field-dark" aria-hidden="true"><source src="assets/movies/home_loop_field.mp4" type="video/mp4"></video></span>
         <span class="k">Gold in a field</span>
         <span class="t">Charge moves through all of Au<sub>55</sub></span>
         <span class="d">Full DFT: each gold atom coloured by its induced charge as a field along the N–Au axis swings up and down.</span>
@@ -207,6 +212,8 @@
   </div>
 </footer>
 
-<script src="site.js?v=6"></script>
+<script src="site.js?v=8"></script>
+<script src="assets/viewer.js?v=3" defer></script>
+<script src="assets/hero3d.js?v=3" defer></script>
 </body>
 </html>

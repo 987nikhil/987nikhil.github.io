@@ -513,6 +513,9 @@
     } catch (err) { alert(err.message); }
   });
 
+  $("demo-empty").addEventListener("click", () => $("demo").click());
+  if (location.hash === "#example") $("demo").click();
+
   $("dl-svg").addEventListener("click", exportSvg);
   $("dl-csv").addEventListener("click", exportCsv);
   $("dl-shifts").addEventListener("click", exportShifts);
