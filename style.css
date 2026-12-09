@@ -375,16 +375,6 @@ section { padding: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid var(--rule); 
   .ex-count .v { font-size: 1.7rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ex-step { transition: none; } }
-/* Home: turning gold cluster behind the portrait (assets/hero3d.js) */
-.hero { position: relative; }
-.hero > * { position: relative; z-index: 1; }
-.hero > .hero-cluster {
-  position: absolute; z-index: 0; right: -6.5rem; top: 50%; width: 19rem; height: 19rem; margin-top: -3.5rem;
-  pointer-events: none; opacity: 0; transition: opacity 1.6s var(--ease);
-}
-.hero > .hero-cluster.ready { opacity: 1; }
-[data-theme="dark"] .hero > .hero-cluster { filter: brightness(0.86); }
-@media (max-width: 800px) { .hero > .hero-cluster { display: none; } }
 /* Research: Movie | 3D switch and the interactive viewer (assets/viewer.js, assets/research3d.js) */
 .film-switch { display: flex; gap: 0.4rem; justify-content: flex-end; margin: 0 0 0.6rem; }
 .film-frame.is-3d video { visibility: hidden; }
